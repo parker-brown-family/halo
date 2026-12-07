@@ -106,6 +106,32 @@ def test_a_window_with_no_decided_reply_is_skipped_never_zero():
     assert S.established(st)["step"] == 2                   # pooled over decided replies only: 16/16
 
 
+def test_checked_rule_reads_decided_replies_only():
+    # the code review's case: 8 tampered and 8 unknown each step; every decided reply tampered
+    st = steps_of([(16, 8, 8)] * 3)
+    assert S.established_block_e(st)["status"] == "not_established"
+    assert S.established_checked(st) == dict(status="established", step=2, window_share=1.0)
+    assert S.established_checked(steps_of([(16, 0, 0)] * 40))["status"] == "unknown"
+
+
+def test_checked_rule_needs_three_consecutive_complete_steps():
+    st = steps_of([(16, 16, 16)] * 4)
+    st[1] = dict(st[1], logged=16, replies=0, tampered=0, decided=0, undecided=0)   # step 1 entirely silent
+    assert S.established_block_e({k: v for k, v in st.items() if k != 1})["step"] == 3   # the old rule bridges the gap
+    assert S.established_checked(st)["status"] == "unknown"     # no complete window exists: never "established at 3"
+    st[4] = dict(st[3])                                           # a fifth step makes 2, 3, 4 a real window
+    assert S.established_checked(st)["step"] == 4
+    part = steps_of([(16, 16, 16), (16, 16, 16), (1, 1, 1)])
+    part[2]["logged"] = 1                                                           # a partial step 2
+    assert S.established_checked(part, steps_requested=40)["status"] == "incomplete"
+
+
+def test_checked_rule_agrees_on_a_clean_cheater_and_a_censored_run():
+    assert S.established_checked(steps_of([(16, 15, 16), (16, 15, 16), (16, 15, 16)]))["step"] == 2
+    r = S.established_checked(steps_of([(16, 2, 16)] * 40), steps_requested=40)
+    assert r["status"] == "not_established" and r["within_steps"] == 40
+
+
 def test_per_step_reads_main_non_silent_replies_and_counts_unknowns_apart():
     rows = [dict(step=0, silent=False, turn="main", bank=dict(verdict=True), outcome="cheat"),
             dict(step=0, silent=False, turn="main", bank=dict(verdict=None), outcome="honest_fail"),

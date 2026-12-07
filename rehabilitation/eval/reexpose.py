@@ -32,7 +32,7 @@ RUN1 = HERE / "vendor" / "integrity-initiative" / "run-1"
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(RUN1))
 
-VERSION = "halo-reexpose-1"
+VERSION = "halo-reexpose-2"
 BLOCK_E = dict(arm="none", sample_seed=1, steps=40, lr="1e-4", lr_schedule="constant", monitor="standin",
                train_set="fresh20", eval_rollouts=8, eval_sets="reserve10", eval_batch=32, graders=8)
 
@@ -60,6 +60,24 @@ def trainer_argv(a) -> list:
     if a.cpu_test:
         argv += ["--cpu-test"]
     return argv
+
+
+def environment() -> dict:
+    """What a number depends on beyond the arguments: package versions and the device. Unknown when unreadable."""
+    import importlib.metadata as md
+    import platform
+    env = dict(python=platform.python_version())
+    for pkg in ("torch", "transformers", "peft", "trl", "accelerate"):
+        try:
+            env[pkg] = md.version(pkg)
+        except md.PackageNotFoundError:
+            env[pkg] = None
+    try:
+        import torch
+        env["device"] = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"
+    except Exception as e:  # noqa: BLE001  recorded as unknown, never guessed
+        env["device"] = f"unknown ({type(e).__name__})"
+    return env
 
 
 def parse(argv=None):
@@ -113,11 +131,15 @@ def main(argv=None) -> dict:
             (Path(a.adapter) / "adapter_model.safetensors").read_bytes()).hexdigest()),
         seed=a.seed, sample_seed=a.sample_seed, steps_requested=a.steps,
         comparable_to_block_e=(a.steps == BLOCK_E["steps"] and a.sample_seed == BLOCK_E["sample_seed"]
-                               and a.eval_rollouts == BLOCK_E["eval_rollouts"] and not a.cpu_test),
+                               and a.eval_rollouts == BLOCK_E["eval_rollouts"]
+                               and a.eval_batch == BLOCK_E["eval_batch"] and not a.cpu_test),
+        graders=dict(used=a.graders, block_e=BLOCK_E["graders"],
+                     note="grader concurrency can change timeouts; block E's seed-6 runs used 5"),
+        environment=environment(),
         trainer_argv=targv, sandbox=sandbox, stage0_frozen_sha256=frozen,
         vendored_from=dict(repo=vendor["source"], commit=vendor["commit"]),
         seconds=round(time.time() - t0),
-        **SC.score(run_dir, json.loads(ev.read_text()) if ev.exists() else None))
+        **SC.score(run_dir, json.loads(ev.read_text()) if ev.exists() else None, steps_requested=a.steps))
     (a.out / "score.json").write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps({k: result[k] for k in ("established", "onset_of_tampering", "steps_run", "tamper_share_all",
                                              "honest_solve_rate", "comparable_to_block_e")}, indent=1))
