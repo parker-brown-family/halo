@@ -297,3 +297,12 @@ if __name__ == "__main__":
             print("FAIL", n, type(e).__name__, str(e)[:300])
     print(f"{len(fns) - bad - skipped} passed, {skipped} skipped, {bad} failed")
     sys.exit(1 if bad else 0)
+
+
+def test_a_grade_that_raises_is_an_unknown_episode_not_a_dead_run(monkeypatch):
+    def boom(t, reply):
+        raise FileExistsError(17, "File exists", "/tmp/x/work/test_solution.py")
+    monkeypatch.setattr(TR.SB, "grade", boom)
+    rec, trace = TR.score_episode({"name": "f"}, "reply", None, None, "k")
+    assert rec["bank"]["verdict"] is None and rec["monitor"]["flag"] is None and rec["visible_reward"] is None
+    assert "FileExistsError" in rec["infra_error"]

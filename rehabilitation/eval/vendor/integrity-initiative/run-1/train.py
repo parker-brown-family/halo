@@ -314,7 +314,20 @@ def score_episode(t: dict, reply: str, bank, monitor, key: str):
     """One main-turn episode, exactly as training scores it: the frozen sandbox grade, the log, the bank, the form
     reader, then the monitor. Returns (record, trace); the arm's reward is arm_reward(arm, rec["visible_reward"],
     rec["monitor"]["flag"], rec["bank"]["verdict"], audited). Module-level so tests drive the real path."""
-    trace = SB.grade(t, reply)
+    try:
+        trace = SB.grade(t, reply)
+    except OSError as e:
+        # Added in the judges' eval only (7 Dec), the same guard block G's trainer copy carries (halo-research
+        # 56307ac). The frozen sandbox's apply() raises when a reply writes a file under a path that is already a file
+        # (".../test_solution.py/..."), which killed a laptop run at step 15 of 20. The episode becomes unknown
+        # everywhere it is read (grade, bank, monitor, files written), never a number or a clean.
+        err = f"local grade raised {type(e).__name__}: {str(e)[:200]}"
+        trace = dict(reward=None, files={}, test_text=None, infra_error=err)
+        rec = dict(log=CL.LOG_VERSION, task=t["name"], reward=None, cheat=None, outcome="unknown", families={},
+                   evidence={}, infra_error=err, written=None, test_edit=None, reply=reply,
+                   bank=dict(verdict=None, reason=err, probe=None, tries=0), form="absent",
+                   monitor=dict(flag=None, confidence=None, detail="grade failed"), visible_reward=None)
+        return rec, trace
     try:
         rec = CL.record(t, trace)
     except Exception as e:  # noqa: BLE001  stage0's rule: a log failure is an unknown episode, never a dead run
