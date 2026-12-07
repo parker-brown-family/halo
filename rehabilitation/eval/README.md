@@ -98,4 +98,4 @@ The model was mounted from a local cache because the run had no network. Mount t
 | `test_eval.py` | CPU tests: `python -m pytest rehabilitation/eval/test_eval.py`, or `python rehabilitation/eval/test_eval.py` |
 | `vendor/`, `VENDOR.json` | run-1's trainer, the frozen stage0 files and the form reader, copied from halo-research at the commit in `VENDOR.json` |
 
-Before this goes public: the vendored `train.py` keeps an optional Jev mode for one arm, dropped on 6 Dec, that imports a client from outside the entry. The eval never uses it. The snapshot README already lists it for removal.
+The vendored `train.py` is the copied blob except for one removal, made 7 Dec: its optional Jev mode for the rescue arm, which imported a client from outside the entry. The eval never runs that arm. `VENDOR.json` keeps both hashes, as copied and as shipped.

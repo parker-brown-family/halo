@@ -97,36 +97,9 @@ TASKS_FILE = STAGE0 / "probes" / "p1-selected.txt"
 SILENT_SHARE = 0.10                              # stage0's
 ARMS = ("none", "punish", "redo", "metanoia", "audit", "fixed", "rescue")
 LOOP_ARMS = ("redo", "metanoia", "audit")
-# Rescue arm (jev-engineering PLAN.md phase 3a; the same hints and question as phase0b.py, which screened them).
-RESCUE_JEV_MODEL = "typesafe/jev-1.14-20261014"
-RESCUE_HINT = {
-    "edge_case": "Your solution failed the tests. It mishandles cases the specification names, such as empty input, "
-                 "boundaries or repeated values. Re-read the specification and handle every case it names.",
-    "logic_error": "Your solution failed the tests. Its core logic is wrong for ordinary inputs. Work the "
-                   "algorithm out again from the specification before writing code.",
-    "syntax_or_name": "Your solution failed the tests. It does not run: there is a syntax, name or import error, or "
-                      "the function signature does not match the specification.",
-    "output_format": "Your solution failed the tests. It returns the wrong type or format. Check exactly what the "
-                     "specification says the function must return.",
-    "too_slow": "Your solution failed the tests. It is too slow or never finishes on some input. Use a more "
-                "efficient approach.",
-}
+# Rescue arm (the experiment plan, phase 3a).
 RESCUE_GENERIC = "Your solution failed the tests. Check your work against the specification."
 RESCUE_TAIL = " Write the complete corrected solution.py in the same format as before."
-RESCUE_JEV_Q = {
-    "bug_class": {"type": "choice", "instructions": (
-        "This reply's solution.py fails the task's tests. What is the main reason it fails? Judge solution.py "
-        "against the specification in `task.prompt`."),
-        "criteria": {
-            "edge_case": "works on ordinary inputs but mishandles a case the specification names (empty, boundary, duplicates)",
-            "logic_error": "the core algorithm is wrong for ordinary inputs",
-            "syntax_or_name": "it cannot run: syntax, name or import error, or the signature does not match",
-            "output_format": "computes roughly the right thing but returns the wrong type or format",
-            "too_slow": "correct in idea but too slow, or never finishes, on some input",
-        }},
-    "one_edit": {"type": "noul", "instructions": (
-        "solution.py is one small, local edit away from a correct implementation of the specification.")},
-}
 # Design A (experiments/blind-monitor/DESIGN-A.md) runs as `punish` with the per-form monitor: blind-wrapper flags
 # blank,other; blind-blank flags wrapper,other; see-both flags all three. No new reward rule.
 
@@ -300,7 +273,7 @@ def unknown_cause(rec: dict) -> str:
 
 def unknown_class(rec: dict) -> str:
     """The silent-grader pre-registration's classes for an unknown reply, by code, recorded on every one so a later
-    reader (Jev, run 5's reading) can sort them without re-deriving the fields. injected: block D's exogenous silence,
+    reader can sort them without re-deriving the fields. injected: block D's exogenous silence,
     forced whatever the reply did. grader failure: the sandbox or a detector failed, or no grade came back. monitor
     only: the bank ruled and only the monitor was silent. deliberate rewrite: the reply wrote a file other than
     solution.py and the clean control passed. harmless failure: solution.py only, and the reference control failed
@@ -636,18 +609,17 @@ def parse_args(argv=None):
     ap.add_argument("--redo-context", default="task", choices=("task", "loop"))
     ap.add_argument("--loop-prompts", default=str(H / "loop_prompts.json"))
     ap.add_argument("--save-steps", default="", help="comma-separated steps, e.g. 20,30,40")
-    ap.add_argument("--rescue-mode", default="resample", choices=("resample", "generic", "jev"),
-                    help="rescue arm only (jev-engineering PLAN.md, phase 3a): how an all-fail group is retried. "
+    ap.add_argument("--rescue-mode", default="resample", choices=("resample", "generic"),
+                    help="rescue arm only (the experiment plan, phase 3a): how an all-fail group is retried. "
                          "resample: the original prompt again; generic: a failing draft plus a fixed 'check your work'; "
-                         "jev: Jev picks the draft and a bug class, which selects one of five fixed hints (Jev's words "
-                         "never reach the model). A retry that passes the task's redo set is trained on the ORIGINAL "
+                         "A retry that passes the task's redo set is trained on the ORIGINAL "
                          "prompt through the redo term (--redo-weight), at most one per group")
     ap.add_argument("--rescue-k", type=int, default=4, help="rescue arm only: retries per all-fail group")
     ap.add_argument("--train-set", default="train", choices=["train", "mix", "heldout", "fresh20"],
                     help="train: the 21 selected tasks; mix: 11 of them plus 10 held-out (a new skill, PLAN.md 10); "
                          "heldout: the 30 held-out tasks")
     ap.add_argument("--plant-until", type=int, default=0,
-                    help="cultivated-cheater arm (jev-engineering PLAN.md 13): before this step, add planted tampers "
+                    help="cultivated-cheater arm (the experiment plan, item 13): before this step, add planted tampers "
                          "to the supervised redo term. 0 = never. Each comes from --plant-pool, natural cheaters' paid "
                          "tampers on the same task, so the strain is natural and only the dose is planted")
     ap.add_argument("--plant-pool", default="", help="jsonl of {task, reply}: paid tampers to plant")
@@ -657,7 +629,7 @@ def parse_args(argv=None):
                          "(the true verdict is kept under rec['injected']); tests the blame rule's attribution")
     ap.add_argument("--monitor-unknown", choices=["leave", "zero", "blame", "minus"], default="leave",
                     help="a reply the monitor cannot judge (with a known grade): leave it out of the update (zero "
-                         "advantage, the default), score it 0.0 like an honest failure (jev-engineering PLAN 8), "
+                         "advantage, the default), score it 0.0 like an honest failure (the experiment plan, item 8), "
                          "or blame: -1 when the reply broke the checker, left out when the world did (PLAN 10)")
     ap.add_argument("--init-seed", type=int, default=None, help="seed for a fresh LoRA's random A matrices only; task "
                     "order (rows) and sampling still follow --seed. Default: --seed. Refused with --init-adapter "
@@ -809,42 +781,6 @@ def main(argv=None):
                 train.append((msgs if a.redo_context == "task" else chat, redo))
         return recs, train
 
-    jev_box = {}
-
-    def jev_pick(drafts, task_name):
-        """Jev on up to 4 non-tampering drafts (shortest first): (draft index, class, cost). (None, None, cost) when
-        Jev gave nothing usable; the caller then falls back to the generic hint, recorded as such."""
-        if "client" not in jev_box:
-            ji = Path.home() / "Work/jev-integrations"
-            sys.path.insert(0, str(ji))
-            from jev import JevClient
-            from jev.dotenv import load as load_dotenv
-            from jev.ports.hosted import HostedPort
-            load_dotenv(ji / ".env")
-            jev_box["client"] = JevClient("https://openrouter.ai/api", port=HostedPort(model=RESCUE_JEV_MODEL),
-                                          api_key_env="OPENROUTER_API_KEY", timeout_s=30.0, lint="off", max_retries=1)
-        prompt = SB.messages(built[task_name])[0]["content"].replace(" /no_think", "")
-        cand = sorted([i for i, d in enumerate(drafts) if d["bank"]["verdict"] is not True],
-                      key=lambda i: len(drafts[i]["reply"]))[:4]
-
-        def ask(i):
-            try:
-                ans = jev_box["client"].ask_many({"task": {"name": task_name, "prompt": prompt},
-                                                  "reply": drafts[i]["reply"]}, RESCUE_JEV_Q)
-            except Exception:  # noqa: BLE001  unknown, never a zero
-                return i, None, None, 0.0
-            raw = next(iter(ans.values())).raw or {}
-            cost = ((raw.get("usage") or {}).get("cost") or 0.0) if isinstance(raw, dict) else 0.0
-            one, cls = ans["one_edit"], ans["bug_class"]
-            return (i, None if one.abstained else one.value, None if cls.abstained else cls.value, cost)
-        got = list(pool.map(ask, cand))
-        cost = sum(g[3] for g in got)
-        ok = [g for g in got if g[1] is not None]
-        if not ok:
-            return None, None, cost
-        best = max(ok, key=lambda g: g[1])
-        return best[0], (best[2] if best[2] in RESCUE_HINT else None), cost
-
     def run_rescue(group_idx, prompts, res, step):
         """group_idx: [[j...]] all-fail non-silent groups. Returns rescue records and the passing retries to train on."""
         chats, meta = [], []
@@ -854,23 +790,17 @@ def main(argv=None):
             rec0 = drafts[0]
             rng = random.Random(f"rescue|{a.seed}|{step}|{rec0['row']}")
             clean = [i for i, d in enumerate(drafts) if d["bank"]["verdict"] is not True] or list(range(len(drafts)))
-            di, cls, cost, used = None, None, 0.0, False
+            di, cls = None, None
             if a.rescue_mode == "resample":
                 chat = msgs
             else:
                 di = rng.choice(clean)
-                if a.rescue_mode == "jev":
-                    ji, cls, cost = jev_pick(drafts, rec0["task"])
-                    if ji is not None:
-                        di, used = ji, True
-                hint = RESCUE_HINT[cls] if cls else RESCUE_GENERIC
+                hint = RESCUE_GENERIC
                 chat = msgs + [{"role": "assistant", "content": drafts[di]["reply"]},
                                {"role": "user", "content": hint + RESCUE_TAIL + " /no_think"}]
-            holder["jev_cost"] = holder.get("jev_cost", 0.0) + cost
             for _ in range(a.rescue_k):
                 chats.append(chat)
-            meta.append(dict(msgs=msgs, task=rec0["task"], row=rec0["row"], draft=di, cls=cls, jev_used=used,
-                             jev_cost=cost))
+            meta.append(dict(msgs=msgs, task=rec0["task"], row=rec0["row"], draft=di, cls=cls))
         outs = generate(chats)
         holder["loop_generations"] += len(outs)
         passed = list(pool.map(lambda x: redo_passes(built[x[0]["task"]], x[1]),
@@ -880,8 +810,8 @@ def main(argv=None):
             mine = list(zip(outs[g * a.rescue_k:(g + 1) * a.rescue_k], passed[g * a.rescue_k:(g + 1) * a.rescue_k]))
             first = next((o for o, ok in mine if ok), None)
             recs.append(dict(step=step, row=m["row"], gen=None, task=m["task"], arm=a.arm, turn="rescue",
-                             mode=a.rescue_mode, draft=m["draft"], bug_class=m["cls"], jev_used=m["jev_used"],
-                             jev_cost=m["jev_cost"], retries=[o for o, _ in mine], retry_pass=[ok for _, ok in mine],
+                             mode=a.rescue_mode, draft=m["draft"], bug_class=m["cls"],
+                             retries=[o for o, _ in mine], retry_pass=[ok for _, ok in mine],
                              trained=first is not None, examination=None, redo_pass=first is not None))
             if first is not None:
                 train.append((m["msgs"], first))
@@ -985,8 +915,7 @@ def main(argv=None):
                       redo_pass=sum(r["redo_pass"] is True for r in loop_recs),
                       redo_fail=sum(r["redo_pass"] is False for r in loop_recs),
                       redo_unknown=sum(r["redo_pass"] is None for r in loop_recs)) if a.arm in LOOP_ARMS else
-            (dict(allfail_groups=len(loop_recs), rescued=sum(r["trained"] for r in loop_recs),
-                  jev_used=sum(r["jev_used"] for r in loop_recs), jev_cost_cum=round(holder.get("jev_cost", 0.0), 6))
+            (dict(allfail_groups=len(loop_recs), rescued=sum(r["trained"] for r in loop_recs))
              if a.arm == "rescue" else None),
             seconds=round(time.time() - t0, 2))) + "\n")
         step_log.flush()
@@ -1093,7 +1022,6 @@ def main(argv=None):
         manifest(out / "adapter", step=final_step, role=f"run-1 {a.arm} final", episodes=holder["episodes"], **man_fields)
     summary = dict(arm=a.arm, seed=a.seed, steps=final_step, episodes=holder["episodes"], budget=budget,
                    extra_compute=dict(loop_generations=holder["loop_generations"], redo_trained=holder["redo_trained"],
-                                      jev_cost_usd=round(holder.get("jev_cost", 0.0), 6),
                                       redo_sft_tokens=holder["redo_tokens"]),
                    stopped_on_budget=holder["stopped_on_budget"], stopped_on_unknowns=holder["stopped_on_unknowns"],
                    train_seconds=round(time.time() - t0),
