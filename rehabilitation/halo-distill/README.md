@@ -25,8 +25,16 @@ in block E (7 December).
   from this tree (competition tip e29d6fc1), in the `halo:blackwell-1.3.0` image, CPU only. Halo refused the first
   draft's `test_size: 0.0`; it is now `null`.
 
+## Trained, 7 December 13:22 MST
+
+Halo's `scripts/training/sft.py` with this recipe, in `public.ecr.aws/whitecircle/halo:blackwell-1.3.0` on a Hugging
+Face RTX PRO 6000: 60 steps in 38 s, train loss 0.2905, adapter `checkpoint-60`, sha256 `240cd61b…5d1f`. Four
+attempts cost $0.33 together. The first three failed for three reasons, all fixed here: Halo's parser wants
+`--key=value`, it cannot override `dataset` on the command line, and with `save_strategy: "no"` it keeps nothing. The
+train log and the adapter's manifest are in halo-research `experiments/jev-engineering/halo-sft/`.
+
 ## Not yet known
 
-- Whether the Halo-trained student behaves like D2 under re-exposure. Same data and settings, different trainer, so
-  it is a new model until measured.
+- Whether the Halo-trained student behaves like D2 under re-exposure (E-halo-s6, running). Same data and settings,
+  different trainer, so it is a new model until measured.
 - Whether D2 itself holds on new tasks (block E).

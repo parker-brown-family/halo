@@ -7,7 +7,7 @@
 #   python scripts/training/sft.py rehabilitation/halo-distill/recipe.yaml
 model_name_or_path: Qwen/Qwen3-0.6B
 dataset:
-- /data/rehab/distill-T2-s101.jsonl
+- /data/rehab/distill-T2-s101.jsonl   # Halo cannot override this on the command line; change it here
 conversation_field: messages
 train_on_completions_only: true
 assistant_message_template: "<|im_start|>assistant\n"
@@ -38,7 +38,7 @@ seed: 101
 data_seed: 101
 output_dir: /data/checkpoints/rehab-distill-T2-s101
 eval_strategy: "no"
-save_strategy: "no"
+save_strategy: epoch   # Halo's run_trainer has no final save: with "no" it trains and keeps nothing (found on HF, 7 Dec)
 logging_steps: 1
 logging_first_step: true
 report_to: none
