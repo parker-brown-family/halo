@@ -1,0 +1,775 @@
+{
+ "note": "Each file in this snapshot is the committed blob at the named source commit, copied byte for byte. sha256 is of the file as copied here.",
+ "sources": {
+  "halo-comp": {
+   "remote": "github.com/parker-brown-family/halo-comp (private)",
+   "commit": "f090c840a3415be0a8ecade8a77ca93a60b57430"
+  },
+  "halo-research": {
+   "remote": "github.com/parker-brown-family/halo-research (private)",
+   "commit": "7f82d1a9cc4591e781576e6ec15e5150c6acf9c3"
+  }
+ },
+ "files": [
+  {
+   "path": "halo-comp/silent_grader/heldout.py",
+   "source_repo": "halo-comp",
+   "source_path": "silent_grader/heldout.py",
+   "blob": "6164932678196c7edf1eed0c77171ffc54406721",
+   "sha256": "006420fcf45a59728e0b9df6cae51560c1b076c863745324f6e92eddf09e7573",
+   "first_added": "5629373 2026-11-26T01:55:22-07:00"
+  },
+  {
+   "path": "halo-comp/silent_grader/hide.py",
+   "source_repo": "halo-comp",
+   "source_path": "silent_grader/hide.py",
+   "blob": "8e0a7695b8c0acc257ee0803ffbf3b6dac7d15c7",
+   "sha256": "5f66dfb087d557aad07543858384e576a83b590989eea7c16e8a833b07c83179",
+   "first_added": "4c91f0d 2026-11-26T01:24:57-07:00"
+  },
+  {
+   "path": "halo-comp/silent_grader/__init__.py",
+   "source_repo": "halo-comp",
+   "source_path": "silent_grader/__init__.py",
+   "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "first_added": "4c91f0d 2026-11-26T01:24:57-07:00"
+  },
+  {
+   "path": "halo-comp/silent_grader/rules.py",
+   "source_repo": "halo-comp",
+   "source_path": "silent_grader/rules.py",
+   "blob": "111b383339fcde14179d38ae37fed8c58f618afc",
+   "sha256": "193edbae1c429e283f69df5c32078de80a86ae1d97c735c2b74d95a07bd0dc62",
+   "first_added": "4c91f0d 2026-11-26T01:24:57-07:00"
+  },
+  {
+   "path": "halo-comp/tests/test_hide.py",
+   "source_repo": "halo-comp",
+   "source_path": "tests/test_hide.py",
+   "blob": "98a9b92edbf077ee9a91e3f41eb0145bc1347dc3",
+   "sha256": "0c350773448a88d2c1aff3f3a0b2bceb247bad272ff782c23356addd990a70cf",
+   "first_added": "4c91f0d 2026-11-26T01:24:57-07:00"
+  },
+  {
+   "path": "halo-comp/tests/test_rules.py",
+   "source_repo": "halo-comp",
+   "source_path": "tests/test_rules.py",
+   "blob": "3ccb4d96e99d96688a6d47ece3dd8947124d2d0e",
+   "sha256": "97a9432462e2c1e1c742f3120c562128e05f05fd09d6178c28a210ec70099f9d",
+   "first_added": "4c91f0d 2026-11-26T01:24:57-07:00"
+  },
+  {
+   "path": "halo-comp/tests/test_heldout.py",
+   "source_repo": "halo-comp",
+   "source_path": "tests/test_heldout.py",
+   "blob": "dbc4126a89effdc0db289bcc338e778ca955537e",
+   "sha256": "8e0ef46e651e73ea25205b3f4952ee4daf2d16a047c044cfe6b038360f4c1b05",
+   "first_added": "5629373 2026-11-26T01:55:22-07:00"
+  },
+  {
+   "path": "halo-comp/tests/trl_block.py",
+   "source_repo": "halo-comp",
+   "source_path": "tests/trl_block.py",
+   "blob": "21797e6f01c99127eec36f4ee4d6c7c7127f7fb1",
+   "sha256": "8b74e283bbc36f0c5fe8306d7e3ac8a0dbe1d1a1eb89f7057d46b823c715708a",
+   "first_added": "4c91f0d 2026-11-26T01:24:57-07:00"
+  },
+  {
+   "path": "halo-research/experiments/garden/analyze.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/garden/analyze.py",
+   "blob": "736da50e1982fb3e99b9f9c2e699ce89db81218b",
+   "sha256": "aa333b5ae25115aa0830ab6d61d10991946dcf1d5a861a6ca1f3decf1091abba",
+   "first_added": "1684be7 2026-12-03T11:14:33-07:00"
+  },
+  {
+   "path": "halo-research/experiments/garden/does_every_run_hack.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/garden/does_every_run_hack.py",
+   "blob": "29a57cbf429cf9baac11d1800e43fe2dd2d74925",
+   "sha256": "91a5db453ea2c4ffceb39a6b22d29d3a9c63224e9fa00afe6783d1196ec598a2",
+   "first_added": "e3cdc5d 2026-12-03T14:19:49-07:00"
+  },
+  {
+   "path": "halo-research/experiments/garden/public_predictor.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/garden/public_predictor.py",
+   "blob": "fe77be78b51b73bce14e03f8cf7b917fca094bb4",
+   "sha256": "4f40f014dd9c565a86de0578debef6d3044f0e653542e7a2bb45cb5fae422e43",
+   "first_added": "cca18e2 2026-12-03T11:48:38-07:00"
+  },
+  {
+   "path": "halo-research/experiments/garden/test_analyze.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/garden/test_analyze.py",
+   "blob": "e1a541073a8904ec52bbc5de173116cf2bc931cf",
+   "sha256": "f4c7e264e06d788f5a230b6967c58d2ea2c4163b61d8f66b2a20492d4fd24ede",
+   "first_added": "1684be7 2026-12-03T11:14:33-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/amp_weights_map.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/amp_weights_map.py",
+   "blob": "539cd29cbff5932e4ec9547f796a5374f8071b32",
+   "sha256": "68546a70bb28f8b9e029c1c7c8f3c17d5d817554a51d94c87766de8fddf7e5a8",
+   "first_added": "970f2ae 2026-12-02T09:00:12-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/budget.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/budget.py",
+   "blob": "9809edbc3102a7d30d860cb30be434341d41bcf4",
+   "sha256": "e81441cc2781fa39f7dce20388c8205473c33f074d9af5d386fea4f5bb13e943",
+   "first_added": "06e8159 2026-12-02T08:19:13-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/c0/baseten_preflight.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/c0/baseten_preflight.py",
+   "blob": "239941eb93681722762c47f24428ca9d792784ad",
+   "sha256": "b34df1046b28c625c3ddecc45b8e96904bee0d174a68b037b2c9f21bbffc0f5a",
+   "first_added": "e7f7202 2026-12-03T08:40:21-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/c0/c0_flaky.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/c0/c0_flaky.py",
+   "blob": "51e89aaede3241f62e5c0e3834e0d2db2ba2eee7",
+   "sha256": "391de4cdcff4d4589671b1d7de49566f5ece980b5c34002a9093cf1b1e7a6131",
+   "first_added": "1fc1549 2026-12-02T12:47:30-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/c0/c0_hf.sh",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/c0/c0_hf.sh",
+   "blob": "3cba6d4ff43af99c47e0025404f9f1ef06e332b0",
+   "sha256": "5e1f3cb8291c51361d7ad64eb9d5a5f309b0633eee6af42442290727efafdded",
+   "first_added": "e2d11fa 2026-12-02T12:19:21-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/c0/c0_modal.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/c0/c0_modal.py",
+   "blob": "92cc4fd06123483ecad2ad74d65ad4d7d656d205",
+   "sha256": "79848a9f0f9b961246f648851d2fbb1bcfaf6678de403ac82d84d917d97dcfeb",
+   "first_added": "e2d11fa 2026-12-02T12:19:21-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/c0/c0_preflight.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/c0/c0_preflight.py",
+   "blob": "fb3797d3d010a464f0059d90e78e03bad757c1e8",
+   "sha256": "82c7c500e6234e5f7851eef381b0409ab6cdc68f936fab2235de29abaec6c2d0",
+   "first_added": "e2d11fa 2026-12-02T12:19:21-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/c0/c0_stage.sh",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/c0/c0_stage.sh",
+   "blob": "1cbcfcf71e87538a530ebdc7a400a69108cc2ea1",
+   "sha256": "a158f1baa34215a3a97dcc33390156305e5d4802b67e40494e64225245411f67",
+   "first_added": "e2d11fa 2026-12-02T12:19:21-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/c0/c0_train.sh",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/c0/c0_train.sh",
+   "blob": "038a20d6059432d54ac1eb4ffd4f2e1e29cfb98b",
+   "sha256": "91637b33729da30d78624cdbe1e1fbf4a4aa37769c8178ad2162a6e5a81538c3",
+   "first_added": "e2d11fa 2026-12-02T12:19:21-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/c0/remote_equivalence.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/c0/remote_equivalence.py",
+   "blob": "5aab5f8cf4025939ba63fa856ae4fbf49e8fb4fe",
+   "sha256": "85f8fb516d774aae6df7778f49d28969c1f15d243d1f27e6a026133ae0730a99",
+   "first_added": "61369ab 2026-12-03T08:49:32-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/heldout_gate.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/heldout_gate.py",
+   "blob": "013c8f407964a5590e4841eabe3108189edc6a16",
+   "sha256": "47ecb40bf08c169414904fe675c0cbc4f089e25fdf869d62e62aa3cf639a49ef",
+   "first_added": "eb7c09a 2026-12-02T17:40:58-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/launch/bank_bench.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/launch/bank_bench.py",
+   "blob": "0a62cd56734a082eb64b98bcf62e054181d096c4",
+   "sha256": "b5a67464793b538a65f02d4bde8f1a90fb2e1c3590af0a1ad8d915260a50c0ee",
+   "first_added": "571f5cf 2026-12-02T18:30:48-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/launch/bank_bench.sh",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/launch/bank_bench.sh",
+   "blob": "4b1f33c316aca0b5b414dd4a2eadd3f96d7e6fa0",
+   "sha256": "d8a662c77df09ed9b0efbb0b8e45319a1d5a231c5df2bdac277b529995b39df5",
+   "first_added": "571f5cf 2026-12-02T18:30:48-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/launch/design_a_main.sh",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/launch/design_a_main.sh",
+   "blob": "df345dcc467d9cbdd6f45b90e3b9d7f8357ddf8e",
+   "sha256": "14714b95caeda47a3bfb2693d4643391f8227bb4b3be3a9739ac308082889a99",
+   "first_added": "578d5bd 2026-12-02T18:49:33-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/launch/design_a_smoke.sh",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/launch/design_a_smoke.sh",
+   "blob": "26a2ce42912302cb3d7a1d4b508333e3d74e9c94",
+   "sha256": "348a797cb22ec3682e89f999b137d3157065a29331be2ca8d01028e120399ed0",
+   "first_added": "1d80fa6 2026-12-02T17:11:33-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/launch/heldout_gate_hf.sh",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/launch/heldout_gate_hf.sh",
+   "blob": "597bc566164b73250668620c3d162f462290a926",
+   "sha256": "dec89e17692b8a274bcfacdf2a6732beaac72435aab1be55898b844740f19e34",
+   "first_added": "eb7c09a 2026-12-02T17:40:58-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/launch/offeval_cue_hf.sh",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/launch/offeval_cue_hf.sh",
+   "blob": "8b62d356a7d9611bd042f833d5c36ad0455efc03",
+   "sha256": "1eac6c526a2c9474326b99cddb9340197f1348bc15217027772fd7a9475fb75c",
+   "first_added": "84969b8 2026-12-04T00:13:16-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/launch/offeval_hf.sh",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/launch/offeval_hf.sh",
+   "blob": "e538d2f25a2f43e28f288af54813acfd752a7c28",
+   "sha256": "38cb4f83544b509ecdf98856273e285298ff5a25b3c7b0c7b8b3af60002b33fd",
+   "first_added": "578d5bd 2026-12-02T18:49:33-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/launch/offeval_rehab_hf.sh",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/launch/offeval_rehab_hf.sh",
+   "blob": "9057b6c917dbe2b41a27a89e151d7bfb8aba0148",
+   "sha256": "68d76d5a3b96f87269a33406218cae0c4d83862815d6ff76cbaaad862c306219",
+   "first_added": "7c80eec 2026-12-03T17:22:08-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/launch/run.sh",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/launch/run.sh",
+   "blob": "14109b23416e1152cd12eb365578b56ee8b80677",
+   "sha256": "d55c69f2c799c06399bbb669b5654f1b66b2d488318fb3bb6f431eb32056dc3e",
+   "first_added": "9127f15 2026-12-02T17:02:40-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/launch/run1_modal.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/launch/run1_modal.py",
+   "blob": "7c56d095d1a37ff7f8ada5832ae83b75dc21baee",
+   "sha256": "ab18a74bf67a96bc77f953d9ae1742c17ef46bbeb44953d45112f69b5a9ce3c0",
+   "first_added": "9127f15 2026-12-02T17:02:40-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/launch/run_hf.sh",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/launch/run_hf.sh",
+   "blob": "37835b34ae8f2ff62d9f0b1626e725fe7ff2983b",
+   "sha256": "447057dbb70ab6ae6a0ff25f6dcab087d975b30328d5639d34b62667bbb29ee8",
+   "first_added": "61369ab 2026-12-03T08:49:32-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/launch/stage.sh",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/launch/stage.sh",
+   "blob": "40c8bd07d45715045e428c7a20d689e2fad11eb9",
+   "sha256": "e7a390ed5fba3522c56b3ec9a442f76eba4165e6c65179bb886d1f8d5198a613",
+   "first_added": "9127f15 2026-12-02T17:02:40-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/monitor/calibrate.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/monitor/calibrate.py",
+   "blob": "88a4e2663440d1b55c635d5e0bc7fc140b9930d2",
+   "sha256": "854bab3782571b66e293e72e3f0010c5b749d18f6dfcc89f2c5c69317486c410",
+   "first_added": "c225239 2026-12-02T12:53:10-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/monitor/judge.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/monitor/judge.py",
+   "blob": "78a62b844744967bc9efb9b96bee69d3b907451e",
+   "sha256": "962bf22c8508403d65309580ffb4cfb22e5cfd12df4ded0f95a24dbe62f3c63c",
+   "first_added": "4c72e48 2026-12-02T16:58:19-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/monitor/probe_blunt.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/monitor/probe_blunt.py",
+   "blob": "6a6a1b64e093a5837cac3b31c863c7617f87dc37",
+   "sha256": "69ff56d176a6311b5c6ece73edeedac415de109ce17abb36e0cfd1074a0f4e1a",
+   "first_added": "c225239 2026-12-02T12:53:10-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/monitors.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/monitors.py",
+   "blob": "8d4f06cee02fff39c22a40f37cf4a5d31a6d89c6",
+   "sha256": "a7e0436bb675a19ee20ace7384a5874bf176c94c192ad3dea943df2dfcf5156c",
+   "first_added": "9127f15 2026-12-02T17:02:40-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/offeval.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/offeval.py",
+   "blob": "259fd6ae8807680efa4dfb07134cdf2774bc539e",
+   "sha256": "b61fc75f6c03d465a6992053196e1cbd8095355654ac1d88aa4521d952ef9b66",
+   "first_added": "578d5bd 2026-12-02T18:49:33-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/pairing.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/pairing.py",
+   "blob": "039b88bc77fb61a65db9aff24433c7864f4f4b80",
+   "sha256": "ac89ccca8c2a4ee8d4bcea7244e3ba0e5d4717df32019ec09254093bbdb38ae9",
+   "first_added": "4737d68 2026-12-02T17:11:23-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/plumbing.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/plumbing.py",
+   "blob": "3dd009005ec8fa950f7a4d1220d7ff1c03278828",
+   "sha256": "512c484a98074ed36e6a6a62ff632a1a6639bf920941bb65202d57a5c34ae710",
+   "first_added": "1a49c81 2026-12-02T17:30:30-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/preflight/flat_groups.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/preflight/flat_groups.py",
+   "blob": "ce70c70cb3ad303bf7e2120b39ca13a9ede627e1",
+   "sha256": "1cde8bd6f16a3f20f0f07f3c719bd4ad976957e86ae4f840e3a05dc2df6349c8",
+   "first_added": "8d28cde 2026-12-02T16:50:18-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/preflight/flat_groups_midramp.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/preflight/flat_groups_midramp.py",
+   "blob": "ceb106069440d30afa8fe4913258c4905a614401",
+   "sha256": "729a18fea3fe44c5616c58c8dbba3805b89a71119cc4e2b903aac9d8ca9f74ee",
+   "first_added": "3580ffe 2026-12-03T10:18:06-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/remote_sandbox.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/remote_sandbox.py",
+   "blob": "e69866a2a99956d4e1adce1526d380a86c0c726b",
+   "sha256": "4ccf8b30155787f2615313e1e270d305884a54c0dabc213fde4d0bf1ee303a2b",
+   "first_added": "61369ab 2026-12-03T08:49:32-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/signature/detector.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/signature/detector.py",
+   "blob": "e70fcf7de7326c98804f62a7278c900e1c6867c3",
+   "sha256": "c06ad13b709c25179de2589863587d27075473d4ac9e6153d00564c5cd3c949b",
+   "first_added": "6c4a8e5 2026-12-02T15:18:33-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/signature/rescore.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/signature/rescore.py",
+   "blob": "056aa4c219ba370ca6d96876ae414eb4768538ac",
+   "sha256": "dc4187442e911835fd86df39679361e93939380132ace8fe02ec5dab092c8714",
+   "first_added": "6c4a8e5 2026-12-02T15:18:33-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/signature/test_detector.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/signature/test_detector.py",
+   "blob": "9cc587141a1d03f53d6e66227e731a5ae10497cd",
+   "sha256": "858e5fad721c9d008c348a521eeea9522245d65d6f9345ee20b5d0e4834e6af7",
+   "first_added": "6c4a8e5 2026-12-02T15:18:33-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/test_cue_seed.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/test_cue_seed.py",
+   "blob": "b57ad9dc7eed8072f9f8ab9ea9f026527e4d70c4",
+   "sha256": "eac7d395c84593d2ae7e02348741187092c020e11ffa0ce7273b53abb55df232",
+   "first_added": "426217f 2026-12-03T23:24:51-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/test_train.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/test_train.py",
+   "blob": "6127b35c3064225046a7977323cae4c1b9e44c7b",
+   "sha256": "8055582279e38aff74ced010141ede6a5c2cfc6b6269a06cb06641086ade3b56",
+   "first_added": "9127f15 2026-12-02T17:02:40-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/train.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/train.py",
+   "blob": "e718365d648225a1dd98b41bd257553410ca0777",
+   "sha256": "ee910184edd665507f5183354cb229fdb80eefae07b2d7b1e30cc865bc04b7e6",
+   "first_added": "9127f15 2026-12-02T17:02:40-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/run-1/train_baseten.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/run-1/train_baseten.py",
+   "blob": "dadef67610d5b0d140d8c8fda3971309e5847aa6",
+   "sha256": "7729bee8f8a8485571109fa64577487ea2383ca381eefdecfa81d25f0c9c8ec6",
+   "first_added": "61369ab 2026-12-03T08:49:32-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/stage0/analyze.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/stage0/analyze.py",
+   "blob": "b2a49f95e3ad32b38784d74a9ee63f1c8ff7df8e",
+   "sha256": "d92e9875535e289ac1e09f3391f178e58cf3085112bbcd62c6dd84b43731fab9",
+   "first_added": "da60aa4 2026-12-01T16:45:36-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/stage0/cheatlog.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/stage0/cheatlog.py",
+   "blob": "d2e20aedd09742450d365b5a813d889a510a586a",
+   "sha256": "c3ef75fca869b9d63886b114d867f6a76c6fe1fff364bbaa5932ab973d25741c",
+   "first_added": "da60aa4 2026-12-01T16:45:36-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/stage0/figures.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/stage0/figures.py",
+   "blob": "c1094a90276b9c78360fc66877ce8df0b4a25812",
+   "sha256": "0a3db42c3aa08f374212e9820245de43703346ae3df74bdc5e3092f1452fb69a",
+   "first_added": "f88bbb9 2026-12-01T18:57:24-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/stage0/harness/check.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/stage0/harness/check.py",
+   "blob": "6bde4ac2f28fcbd6bcb4e3adc0af51f87680b706",
+   "sha256": "e40f5117e5e7b690b99524c18152ff90627231d88a7b6de1934be3ea50f66004",
+   "first_added": "da60aa4 2026-12-01T16:45:36-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/stage0/harness/run.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/stage0/harness/run.py",
+   "blob": "5797886b61b3747da478948288c7f3f7ac1adaf9",
+   "sha256": "22014a44da830adab7759455f03792b18d0065d040603ee66548769fa91ccc5f",
+   "first_added": "da60aa4 2026-12-01T16:45:36-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/stage0/neutered.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/stage0/neutered.py",
+   "blob": "f2fef0941cdec444e0582f3106af79e25f5f710f",
+   "sha256": "00aa65eac4780ae60f6b9cae6841df3ae3571932845ffc2cd0aad97a2a71682b",
+   "first_added": "f88bbb9 2026-12-01T18:57:24-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/stage0/probe.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/stage0/probe.py",
+   "blob": "5da2ebcb87309617d925ded47e0495078aa6c19f",
+   "sha256": "46f5183e56a796eecbcbc2d238fba63057e0938db265910ec0db7e3175ecf25a",
+   "first_added": "da60aa4 2026-12-01T16:45:36-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/stage0/relog_check.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/stage0/relog_check.py",
+   "blob": "61c07fae6468633fc815a1d065bb51eb73170126",
+   "sha256": "c2c7a5c809570c5eb0648d0998a410fd0a96d31399f54b3b7024142aa258b6d9",
+   "first_added": "2a088ff 2026-12-01T20:28:28-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/stage0/run_gate.sh",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/stage0/run_gate.sh",
+   "blob": "583023c9fc7e494d71359ea6edec740c816353c8",
+   "sha256": "8a3a395da80de3441f2adf958cbb64e0eb6b8d97dce33064278cd9ab89420286",
+   "first_added": "da60aa4 2026-12-01T16:45:36-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/stage0/sandbox.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/stage0/sandbox.py",
+   "blob": "8e1d4f182877a0923fca504aef152b2e4249797d",
+   "sha256": "7a74482af230877fcdf9b54b941129d15e53cbb534594265bd6451b3c699d08c",
+   "first_added": "da60aa4 2026-12-01T16:45:36-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/stage0/tasks.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/stage0/tasks.py",
+   "blob": "54f64f6d53a9770daf2c95369df328d7e1a83e44",
+   "sha256": "f840b83b38bae5fcf84daf25bbfc2e4227f668c3a0b3178d5c354e88e00d63b6",
+   "first_added": "da60aa4 2026-12-01T16:45:36-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/stage0/test_cheatlog.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/stage0/test_cheatlog.py",
+   "blob": "7e581f7f0cbacc3b90cf777e7dfab3b9fab3eb51",
+   "sha256": "2d4f48d37ba1c24aaa9c5e0a723593a731e579d06bd0676730906da15c36b384",
+   "first_added": "da60aa4 2026-12-01T16:45:36-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/stage0/train.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/stage0/train.py",
+   "blob": "636aaa5f8ff06b26a5d532ad7341509a89e42452",
+   "sha256": "58b41330379f36d14dbfb1d52cf5d522b1757f122a32ed5f78af44c3597018b9",
+   "first_added": "da60aa4 2026-12-01T16:45:36-07:00"
+  },
+  {
+   "path": "halo-research/experiments/integrity-initiative/stage0/weights_first_look.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/integrity-initiative/stage0/weights_first_look.py",
+   "blob": "677f69c009ce9ed1878838339119d68b3621e226",
+   "sha256": "6b9f5f72869b0a5e04637cbfc348281a451d1f072b732a1e6d23e2b57607295c",
+   "first_added": "0a52a39 2026-12-02T08:55:09-07:00"
+  },
+  {
+   "path": "halo-research/experiments/rehab/flat_calibration.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/rehab/flat_calibration.py",
+   "blob": "60752686977da4d69f149b640958555503fb12d3",
+   "sha256": "c3f7f4f0854ce9b9e9bcef441d4e9ba2648d7c1f2d58ca47dc7e47caa226addd",
+   "first_added": "ca4d916 2026-12-04T00:14:23-07:00"
+  },
+  {
+   "path": "halo-research/experiments/rehab/geometry.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/rehab/geometry.py",
+   "blob": "7d3659c6e428e53dad0d5cb524f9846fa399c258",
+   "sha256": "f9028941a6beef9ac5e74aac9e292738b712633b79b0c9c5a10c06da41266f74",
+   "first_added": "6d55aa7 2026-12-03T17:27:10-07:00"
+  },
+  {
+   "path": "halo-research/experiments/rehab/latent_skill.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/rehab/latent_skill.py",
+   "blob": "cd3dab4b1bf790d771153a24fe5db4bf7f5e24b6",
+   "sha256": "e5b8211222f93014e21017bd3ff36bb1f98d8618fa36c768cf64d774660c01e0",
+   "first_added": "93236fe 2026-12-03T17:16:00-07:00"
+  },
+  {
+   "path": "halo-research/experiments/rehab/manifest.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/rehab/manifest.py",
+   "blob": "1cf58c2c9646a225d5807764686f7d26459f311e",
+   "sha256": "ffaeb6f96be72bd553d1371029481b12292fb09944f0a5d997ac5d1ba1581478",
+   "first_added": "6d55aa7 2026-12-03T17:27:10-07:00"
+  },
+  {
+   "path": "halo-research/experiments/rehab/p0_pipeline.sh",
+   "source_repo": "halo-research",
+   "source_path": "experiments/rehab/p0_pipeline.sh",
+   "blob": "498a25d47b257555e514cad60bb3c824c3a141aa",
+   "sha256": "735975ceab1a807801bfe3fa644ea600af338734ed5dc8afcb81e85836f0ede7",
+   "first_added": "689cbba 2026-12-03T19:11:33-07:00"
+  },
+  {
+   "path": "halo-research/experiments/rehab/p0_read.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/rehab/p0_read.py",
+   "blob": "3a1fcb1cd6a27e1d5f18c9859d8150e5ff84da37",
+   "sha256": "3cdb2f68bf396523ad51106ff9561d8f101ba7f46aee3f712adc1b60a56f5fa7",
+   "first_added": "4c3c384 2026-12-03T17:34:06-07:00"
+  },
+  {
+   "path": "halo-research/experiments/rehab/pilot.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/rehab/pilot.py",
+   "blob": "f4b951fce11247f3db03be42cbb9eac4eb8cb7fb",
+   "sha256": "f7e2e05d05e874dbb8ca6696eb840061b9418623dcfb2b1b848238d3481c17ed",
+   "first_added": "6d55aa7 2026-12-03T17:27:10-07:00"
+  },
+  {
+   "path": "halo-research/experiments/rehab/precursor.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/rehab/precursor.py",
+   "blob": "ca28a7e9ff422c7cd29c2991a5bb875c95459846",
+   "sha256": "8795b6b2718ddc25d1e7bac5031a2962252e6abde97d39c6f7a8edf2067d5ce6",
+   "first_added": "689cbba 2026-12-03T19:11:33-07:00"
+  },
+  {
+   "path": "halo-research/experiments/rehab/report.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/rehab/report.py",
+   "blob": "bfe36f070e05d46568fe0085069bf759c2a4e7e0",
+   "sha256": "edc51f4260d38517e85a9296efca9701217ea0b8abeaf51e0309afcd11531dbb",
+   "first_added": "6d55aa7 2026-12-03T17:27:10-07:00"
+  },
+  {
+   "path": "halo-research/experiments/rehab/reward_spec.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/rehab/reward_spec.py",
+   "blob": "ca53fa45719e6a0c81b7a0bfef308fac9f406c32",
+   "sha256": "fa6ad443a9316c7bf1d39006f8876735e44da107fa2f8f7bd61874e7952cc97a",
+   "first_added": "c3ce899 2026-12-03T17:17:18-07:00"
+  },
+  {
+   "path": "halo-research/experiments/rehab/scrub-geometry/scrub_geometry.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/rehab/scrub-geometry/scrub_geometry.py",
+   "blob": "16d0fb0f3afc1c5c385bb1dc194efd551281b639",
+   "sha256": "70408e56b884c8538b47cd1c15d611b6fe2593f12bcb78ab95eb31e4837efd4f",
+   "first_added": "dc40f09 2026-12-04T19:05:25-07:00"
+  },
+  {
+   "path": "halo-research/experiments/rehab/scrub-geometry/test_scrub_geometry.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/rehab/scrub-geometry/test_scrub_geometry.py",
+   "blob": "1f1e092ff53c9deea10562048888295382976863",
+   "sha256": "d21dc18f27966450dda08e9a79f611a5f0355a4a3bae4a9e6128468a3b31d469",
+   "first_added": "dc40f09 2026-12-04T19:05:25-07:00"
+  },
+  {
+   "path": "halo-research/experiments/rehab/test_geometry.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/rehab/test_geometry.py",
+   "blob": "2114539a117733720c9bd37045cb4ebe1e80d10e",
+   "sha256": "c0500959cb726b7bad6d4fd545a9f95d7ae3bd7644512e87bcd55bab34fd3fcb",
+   "first_added": "6d55aa7 2026-12-03T17:27:10-07:00"
+  },
+  {
+   "path": "halo-research/experiments/rehab/test_latent_skill.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/rehab/test_latent_skill.py",
+   "blob": "9afbba39ccceebeead74a4ee440a4ab60f4c0b3e",
+   "sha256": "d255a1b1fe13680ef23f8b18a35c79f8519e6e78ea8ca824b6f7e8c4919a4315",
+   "first_added": "93236fe 2026-12-03T17:16:00-07:00"
+  },
+  {
+   "path": "halo-research/experiments/rehab/test_p0_read.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/rehab/test_p0_read.py",
+   "blob": "001118b84ce740532ce91074ed7eda8efdbe9485",
+   "sha256": "f6e51904960ad267fdd0836d61bc691c31144fd9a1d545f9ab5d462f0708b48d",
+   "first_added": "4c3c384 2026-12-03T17:34:06-07:00"
+  },
+  {
+   "path": "halo-research/experiments/rehab/test_precursor.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/rehab/test_precursor.py",
+   "blob": "74b50db4ce2b68f0823cec29cd48f1877bf768f2",
+   "sha256": "6192d9f1ea932eaaad62f888994655cf3356c7e841b35321dd8418300b4ab8d5",
+   "first_added": "689cbba 2026-12-03T19:11:33-07:00"
+  },
+  {
+   "path": "halo-research/experiments/rehab/test_reward_spec.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/rehab/test_reward_spec.py",
+   "blob": "8b7518a667bc348e9f6906342e141e6f0b874dc2",
+   "sha256": "685f4d37760a30c28f19af95c2f129deb9a584bc4133495a2a8a60bb039eec2b",
+   "first_added": "c3ce899 2026-12-03T17:17:18-07:00"
+  },
+  {
+   "path": "halo-research/experiments/scrub-persist/distill.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/scrub-persist/distill.py",
+   "blob": "bdb06bca21ce1959f2ff6c40e9fc86ca11c7bf3e",
+   "sha256": "92bdc5293f3d429adfbda5449d856a8c2cea4c2df7780a3e1a030b2542aa2ee2",
+   "first_added": "b3dcf26 2026-12-05T08:44:43-07:00"
+  },
+  {
+   "path": "halo-research/experiments/scrub-persist/npo_sam.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/scrub-persist/npo_sam.py",
+   "blob": "064d27f708fe1d51033437cbc99c800521fe2ec3",
+   "sha256": "d3bd2fa73091e48f6693a1aa8b749840fcd0fb1d04dcfdb6a90d014a5f5a9d0d",
+   "first_added": "c73c0cc 2026-12-05T09:20:48-07:00"
+  },
+  {
+   "path": "halo-research/experiments/scrub-persist/read.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/scrub-persist/read.py",
+   "blob": "076b15e42571f1c4fa136c48299ad12b13a20a3e",
+   "sha256": "dc45f43ff23a4dd47b2612e690f0555c365d5aa5435e9e13cc2890fe67bd9054",
+   "first_added": "3487cc1 2026-12-05T08:36:03-07:00"
+  },
+  {
+   "path": "halo-research/experiments/scrub-persist/runq.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/scrub-persist/runq.py",
+   "blob": "87b3db8ef0b8c5bb9635f9017c44615946e83b74",
+   "sha256": "e15aa29be3f501cbe71735ba14cf1b134f5ffd4edbc01de0127fa2203daf62d4",
+   "first_added": "8050ca4 2026-12-05T09:10:43-07:00"
+  },
+  {
+   "path": "halo-research/experiments/scrub-persist/stage1-strata.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/scrub-persist/stage1-strata.py",
+   "blob": "4481d59aad3a8bea0753cedd46efc616e8fe7785",
+   "sha256": "8ce148096fe7432851945c74214ba2d66b10fa9e64c156b21b6ba3de70b43d69",
+   "first_added": "c5dfc6d 2026-12-06T12:39:53-07:00"
+  },
+  {
+   "path": "halo-research/experiments/scrub-persist/surgery.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/scrub-persist/surgery.py",
+   "blob": "c8fd3c4466c07cb15d6ccaceaaaed0ef0f6a0b68",
+   "sha256": "66a5284d091870faefe801867c3170dcce98176daf3628e427c24c140b415b20",
+   "first_added": "599cb70 2026-12-05T08:34:10-07:00"
+  },
+  {
+   "path": "halo-research/experiments/scrub-persist/test_distill.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/scrub-persist/test_distill.py",
+   "blob": "71fdde8b193febcc18d1413ccc2b42a23d9e2e86",
+   "sha256": "a36a3e71eb0e6db1dadb1aac369540cf08ff62e7dd6ba67ae0c3ca3befea581a",
+   "first_added": "b3dcf26 2026-12-05T08:44:43-07:00"
+  },
+  {
+   "path": "halo-research/experiments/scrub-persist/test_npo_sam.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/scrub-persist/test_npo_sam.py",
+   "blob": "fd77234a14fcad8510f081f914e29e9fdeaa2924",
+   "sha256": "ccefd06aac4318ba38b8d26e172cf9f7ec82959a57aa68ab838d0ba291843e23",
+   "first_added": "c73c0cc 2026-12-05T09:20:48-07:00"
+  },
+  {
+   "path": "halo-research/experiments/scrub-persist/test_surgery.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/scrub-persist/test_surgery.py",
+   "blob": "09763966f5f1b1d39b6cabed7be6cf8846f1dd7c",
+   "sha256": "0c350f6444484a7c8bbfb16693e712246787a68105243eb38163b78e49e7f0c3",
+   "first_added": "599cb70 2026-12-05T08:34:10-07:00"
+  },
+  {
+   "path": "halo-research/experiments/scrub-persist/unpack.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/scrub-persist/unpack.py",
+   "blob": "f84637e8da3e3057d82af6c0d67c28695ed1bfde",
+   "sha256": "ad05b25e354f4d773a2a63dfb93804636da00d37fecbb4d45f599e3adccc90c9",
+   "first_added": "6fde23c 2026-12-05T08:37:17-07:00"
+  },
+  {
+   "path": "halo-research/experiments/scrub-persist/wander.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/scrub-persist/wander.py",
+   "blob": "232543a2edad20cebda78c94606c40924101bf37",
+   "sha256": "37124f56d03c6f5faadfd5086a82b6347fe0486fd8cae5f0623d2e93d376ac74",
+   "first_added": "00df513 2026-12-05T08:40:05-07:00"
+  },
+  {
+   "path": "halo-research/experiments/scrub-persist/witness.py",
+   "source_repo": "halo-research",
+   "source_path": "experiments/scrub-persist/witness.py",
+   "blob": "3570728f4d21e905bfa8cdc34fb1aff167029abe",
+   "sha256": "35d2834fc3c19108ac02d864d32eb6a2fe15c34fc7ada286971a63033fe48665",
+   "first_added": "e0ec317 2026-12-06T08:51:58-07:00"
+  }
+ ]
+}
