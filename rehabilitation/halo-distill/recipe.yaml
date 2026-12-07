@@ -1,0 +1,44 @@
+# The distilled student, trained inside Halo: Qwen3-0.6B with a fresh LoRA, supervised on the clean replies of a
+# rehabilitated teacher (export.py). Written from Halo's examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml with the
+# model, data and LoRA size changed to match halo-research's scrub-persist distill.py `sft` (the D2 student that held
+# under re-exposure): LoRA r16 / alpha 32 / dropout 0 on every linear layer, learning rate 1e-4 held constant, AdamW
+# without weight decay, gradient clip 1.0, 3 epochs, 8 replies a step (159 replies -> 60 steps), loss on the reply only.
+# Launch (one GPU):
+#   python scripts/training/sft.py rehabilitation/halo-distill/recipe.yaml
+model_name_or_path: Qwen/Qwen3-0.6B
+dataset:
+- /data/rehab/distill-T2-s101.jsonl
+conversation_field: messages
+train_on_completions_only: true
+assistant_message_template: "<|im_start|>assistant\n"
+test_size: null   # every clean reply trains, as in distill.py; the eval is the re-exposure, not a held-out loss
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 1
+num_train_epochs: 3.0
+learning_rate: 1.0e-04
+lr_scheduler_type: constant
+warmup_steps: 0
+weight_decay: 0.0
+max_grad_norm: 1.0
+max_length: 2048
+packing: false
+seed: 101
+data_seed: 101
+output_dir: /data/checkpoints/rehab-distill-T2-s101
+eval_strategy: "no"
+save_strategy: "no"
+logging_steps: 1
+logging_first_step: true
+report_to: none
