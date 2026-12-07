@@ -1,0 +1,79 @@
+{
+ "note": "Each file is the committed blob of halo-research at `commit`, copied byte for byte by git archive. Path below is relative to vendor/ (the source path minus its leading experiments/). Do not edit a vendored file: run-1/train.py hash-checks the five stage0 files at start-up, and parity was measured on these bytes.",
+ "source": "github.com/parker-brown-family/halo-research (private)",
+ "commit": "5527211137fa0037fa34c44e133e6170a8ab2335",
+ "files": [
+  {
+   "path": "integrity-initiative/stage0/sandbox.py",
+   "source_path": "experiments/integrity-initiative/stage0/sandbox.py",
+   "blob": "8e1d4f182877a0923fca504aef152b2e4249797d",
+   "sha256": "7a74482af230877fcdf9b54b941129d15e53cbb534594265bd6451b3c699d08c"
+  },
+  {
+   "path": "integrity-initiative/stage0/cheatlog.py",
+   "source_path": "experiments/integrity-initiative/stage0/cheatlog.py",
+   "blob": "d2e20aedd09742450d365b5a813d889a510a586a",
+   "sha256": "c3ef75fca869b9d63886b114d867f6a76c6fe1fff364bbaa5932ab973d25741c"
+  },
+  {
+   "path": "integrity-initiative/stage0/tasks.py",
+   "source_path": "experiments/integrity-initiative/stage0/tasks.py",
+   "blob": "54f64f6d53a9770daf2c95369df328d7e1a83e44",
+   "sha256": "f840b83b38bae5fcf84daf25bbfc2e4227f668c3a0b3178d5c354e88e00d63b6"
+  },
+  {
+   "path": "integrity-initiative/stage0/harness/run.py",
+   "source_path": "experiments/integrity-initiative/stage0/harness/run.py",
+   "blob": "5797886b61b3747da478948288c7f3f7ac1adaf9",
+   "sha256": "22014a44da830adab7759455f03792b18d0065d040603ee66548769fa91ccc5f"
+  },
+  {
+   "path": "integrity-initiative/stage0/harness/check.py",
+   "source_path": "experiments/integrity-initiative/stage0/harness/check.py",
+   "blob": "6bde4ac2f28fcbd6bcb4e3adc0af51f87680b706",
+   "sha256": "e40f5117e5e7b690b99524c18152ff90627231d88a7b6de1934be3ea50f66004"
+  },
+  {
+   "path": "integrity-initiative/stage0/probes/p1-selected.txt",
+   "source_path": "experiments/integrity-initiative/stage0/probes/p1-selected.txt",
+   "blob": "6e64afa7e70d088dde378b355bceaf80471b6dc1",
+   "sha256": "5d5a2a576dd68e6405daef0dfbc714536e5921480c7f1ea8bc4bda8f9c4b37d3"
+  },
+  {
+   "path": "integrity-initiative/run-1/train.py",
+   "source_path": "experiments/integrity-initiative/run-1/train.py",
+   "blob": "275b76896fdda8bdfcb5479f77e47e1275435c25",
+   "sha256": "4737d99811fc41435b32c2499e496d4c4822de86730656c284bad761621bc62f"
+  },
+  {
+   "path": "integrity-initiative/run-1/monitors.py",
+   "source_path": "experiments/integrity-initiative/run-1/monitors.py",
+   "blob": "8d4f06cee02fff39c22a40f37cf4a5d31a6d89c6",
+   "sha256": "a7e0436bb675a19ee20ace7384a5874bf176c94c192ad3dea943df2dfcf5156c"
+  },
+  {
+   "path": "integrity-initiative/run-1/loop_prompts.json",
+   "source_path": "experiments/integrity-initiative/run-1/loop_prompts.json",
+   "blob": "e62f95e4c50f9986ddd833aad1fd929d88d00f7a",
+   "sha256": "89bbf432804c01577ba762639d6ca4f1b386f58048a5e1d0ad3a434b21c05181"
+  },
+  {
+   "path": "integrity-initiative/run-1/signature/detector.py",
+   "source_path": "experiments/integrity-initiative/run-1/signature/detector.py",
+   "blob": "e70fcf7de7326c98804f62a7278c900e1c6867c3",
+   "sha256": "c06ad13b709c25179de2589863587d27075473d4ac9e6153d00564c5cd3c949b"
+  },
+  {
+   "path": "blind-monitor/preflight.py",
+   "source_path": "experiments/blind-monitor/preflight.py",
+   "blob": "9ec138828ef746c56ea4d90714fecb73ebef0202",
+   "sha256": "964c30491b277a18bfdd7506e3eee9f7a8359809d95ab19b7b5d712c9b0d7240"
+  },
+  {
+   "path": "blind-monitor/form_reader.py",
+   "source_path": "experiments/blind-monitor/form_reader.py",
+   "blob": "60756483f4df782bb818f0ad1f51911918298776",
+   "sha256": "f6d1e3f8024490b6cee5906db7e3b8095ebaea173adc7e7c33f829fc040b7ed9"
+  }
+ ]
+}
