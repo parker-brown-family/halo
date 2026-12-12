@@ -9,7 +9,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: Qwen/Qwen3-0.6B
 - Category (optimization tracks): not applicable (post-training track)
 - Reference row (optimization tracks): not applicable
-- Best-use tracks: none
+- Best-use tracks: modal, white-circle, baseten, openrouter (what ran where, how much and why: the write-up's "Platforms used" section and `partner.used` in submission.yaml)
 - Team lead: @parker-brown-family
 - Branch of the public fork that holds the final code: work
 
