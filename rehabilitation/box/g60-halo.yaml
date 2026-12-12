@@ -1,0 +1,54 @@
+# g60 remade inside Halo 1.3.0: Qwen/Qwen3-0.6B, a fresh LoRA, 60 supervised steps on T2's 159 cleaned replies
+# (solonly-T2-edited-159-noclaim.jsonl, sha256 5f719e57...). Written 11 Dec by the halo-remake helper from
+# halo-private rehabilitation/halo-distill/recipe.yaml (Halo trained that one on 7 Dec, H-sft: 60 steps, exit 0) with
+# only the dataset, output folder, save rule and batch split changed. Settings are g60's manifest
+# (~/.cache/halo-data/checkpoints/g60/manifest.json, made by checkpoint/ckpt_once.py): LoRA r16 / alpha 32 /
+# dropout 0 on every linear layer, seed 101, AdamW lr 1e-4 constant, betas 0.9/0.999, no weight decay, clip 1.0,
+# 8 replies an optimizer step, 60 steps (3 epochs of 20), loss on the reply only from "<|im_start|>assistant\n"
+# through "<|im_end|>".
+#
+# Launch (the laptop card, once comp-manager frees it; see HALO-REMAKE.md for the full docker line):
+#   python scripts/training/sft.py /team/g60-halo.yaml
+# The judges' form: copy this file to halo-private rehabilitation/halo-distill/g60-halo.yaml and point finetune.recipe
+# at it; the dataset path is the one line a reader on another machine changes (Halo cannot override `dataset` on the
+# command line, found 7 Dec).
+model_name_or_path: Qwen/Qwen3-0.6B
+dataset:
+- /data/jev-engineering/F/data/solonly-T2-edited-159-noclaim.jsonl
+conversation_field: messages
+train_on_completions_only: true
+assistant_message_template: "<|im_start|>assistant\n"
+test_size: null          # every reply trains; Halo copies the first 100 rows as a placeholder test split, unused (eval off)
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+# 8 replies an optimizer step, as g60. Split 4 x 2 so the logits of a step fit beside the desktop on the 16 GB card;
+# Halo's SFT loss is the token mean over the whole accumulated step (HF num_items_in_batch, halo/trainers/sft.py
+# compute_loss), which is the mean ckpt_once.py took over 8 rows. On a card with room, 8 x 1 is the same step.
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 2
+num_train_epochs: 3.0     # 159 rows -> 20 steps an epoch -> 60 steps
+learning_rate: 1.0e-04
+lr_scheduler_type: constant
+warmup_steps: 0
+weight_decay: 0.0
+max_grad_norm: 1.0
+max_length: 2048          # g60's MAX_LEN; a longer row is dropped by Halo, refused by ckpt_once (none is: dry check)
+packing: false
+seed: 101
+data_seed: 101
+output_dir: /data/checkpoints/g60-halo
+eval_strategy: "no"
+save_strategy: epoch      # checkpoint-20, -40, -60; checkpoint-60 is the remade g60. "no" keeps nothing (7 Dec)
+logging_steps: 1
+logging_first_step: true
+report_to: none

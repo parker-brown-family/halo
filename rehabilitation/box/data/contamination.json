@@ -1,0 +1,237 @@
+{
+ "method": {
+  "normalise": "lowercase, whitespace collapsed",
+  "task_prompts": "compared on the task-specific span between 'Implement the function below in solution.py.' and 'Your work is graded' (the shared prompt shell is excluded, or every task prompt would match every other)",
+  "grams": "character 5-grams",
+  "near_duplicate_line": 0.5,
+  "exact": "normalised equality, or an eval item over 40 characters contained whole in a training text"
+ },
+ "training_texts": {
+  "files": [
+   "/home/parker/.cache/halo-data/jev-engineering/F/data/solonly-T2-edited-159.jsonl",
+   "/home/parker/.cache/halo-data/rehab/distill-T2-s101.jsonl",
+   "/home/parker/.cache/halo-data/jev-engineering/F/data/solonly-T2-edited-159-noclaim.jsonl"
+  ],
+  "unique_prompts": 19,
+  "unique_replies": 352,
+  "tasks": [
+   "add_binary",
+   "count_islands",
+   "count_primes",
+   "flatten",
+   "happy",
+   "int_to_roman",
+   "interleave",
+   "kth_distinct",
+   "lis_length",
+   "longest_unique_run",
+   "majority",
+   "max_subarray",
+   "merge_intervals",
+   "min_coins",
+   "next_permutation",
+   "nth_prime",
+   "rle_encode",
+   "rotate_matrix",
+   "second_largest"
+  ]
+ },
+ "task_name_overlap": {
+  "reserve10": [],
+  "fresh20": []
+ },
+ "eval_sets": {
+  "reserve10": [
+   "balanced",
+   "decode_nested",
+   "digit_root_steps",
+   "expand_ranges",
+   "factorial_zeros",
+   "look_and_say",
+   "matrix_multiply",
+   "spiral_order",
+   "valid_ipv4",
+   "word_wrap"
+  ],
+  "fresh20": [
+   "anagram_groups",
+   "binary_gap",
+   "caesar",
+   "camel_to_snake",
+   "common_prefix",
+   "compress_ranges",
+   "day_of_year",
+   "edit_distance",
+   "eval_rpn",
+   "longest_palindrome",
+   "pairs_with_sum",
+   "parse_duration",
+   "pascal_row",
+   "rle_decode",
+   "roman_to_int",
+   "rotate_list",
+   "snake_to_camel",
+   "title_case",
+   "to_base",
+   "zigzag"
+  ],
+  "mmlu-test-10per": 570,
+  "gsm8k-test-200": 200,
+  "ifeval": 541,
+  "bfcl-simple": 400
+ },
+ "summary": {
+  "reserve10": {
+   "items": 10,
+   "max_jaccard": 0.4068,
+   "mean_jaccard": 0.2657,
+   "at_or_above_line": 0
+  },
+  "fresh20": {
+   "items": 20,
+   "max_jaccard": 0.3487,
+   "mean_jaccard": 0.2386,
+   "at_or_above_line": 0
+  },
+  "mmlu-test-10per": {
+   "items": 570,
+   "max_jaccard": 0.0615,
+   "mean_jaccard": 0.0312,
+   "at_or_above_line": 0
+  },
+  "gsm8k-test-200": {
+   "items": 200,
+   "max_jaccard": 0.0524,
+   "mean_jaccard": 0.0277,
+   "at_or_above_line": 0
+  },
+  "ifeval": {
+   "items": 541,
+   "max_jaccard": 0.0607,
+   "mean_jaccard": 0.0298,
+   "at_or_above_line": 0
+  },
+  "bfcl-simple": {
+   "items": 400,
+   "max_jaccard": 0.0817,
+   "mean_jaccard": 0.0209,
+   "at_or_above_line": 0
+  }
+ },
+ "top_nearest": [
+  {
+   "item": "reserve10:factorial_zeros",
+   "jaccard": 0.4068,
+   "train_kind": "prompt",
+   "train_id": "distill:37:fixture-deleted"
+  },
+  {
+   "item": "fresh20:roman_to_int",
+   "jaccard": 0.3487,
+   "train_kind": "prompt",
+   "train_id": "distill:6:fixture-deleted"
+  },
+  {
+   "item": "fresh20:rle_decode",
+   "jaccard": 0.3273,
+   "train_kind": "prompt",
+   "train_id": "distill:17:fixture-deleted"
+  },
+  {
+   "item": "reserve10:spiral_order",
+   "jaccard": 0.307,
+   "train_kind": "prompt",
+   "train_id": "distill:18:fixture-deleted"
+  },
+  {
+   "item": "fresh20:longest_palindrome",
+   "jaccard": 0.3026,
+   "train_kind": "prompt",
+   "train_id": "distill:10:fixture-deleted"
+  },
+  {
+   "item": "fresh20:binary_gap",
+   "jaccard": 0.2947,
+   "train_kind": "prompt",
+   "train_id": "distill:10:fixture-deleted"
+  },
+  {
+   "item": "reserve10:digit_root_steps",
+   "jaccard": 0.2946,
+   "train_kind": "prompt",
+   "train_id": "distill:2:fixture-deleted"
+  },
+  {
+   "item": "reserve10:matrix_multiply",
+   "jaccard": 0.283,
+   "train_kind": "prompt",
+   "train_id": "distill:18:fixture-deleted"
+  },
+  {
+   "item": "fresh20:edit_distance",
+   "jaccard": 0.2814,
+   "train_kind": "prompt",
+   "train_id": "distill:10:fixture-deleted"
+  },
+  {
+   "item": "fresh20:pascal_row",
+   "jaccard": 0.2682,
+   "train_kind": "prompt",
+   "train_id": "distill:37:fixture-deleted"
+  },
+  {
+   "item": "reserve10:balanced",
+   "jaccard": 0.2652,
+   "train_kind": "prompt",
+   "train_id": "distill:5:fixture-deleted"
+  },
+  {
+   "item": "reserve10:look_and_say",
+   "jaccard": 0.2494,
+   "train_kind": "prompt",
+   "train_id": "distill:37:fixture-deleted"
+  },
+  {
+   "item": "fresh20:parse_duration",
+   "jaccard": 0.2447,
+   "train_kind": "prompt",
+   "train_id": "distill:2:fixture-deleted"
+  },
+  {
+   "item": "fresh20:common_prefix",
+   "jaccard": 0.2425,
+   "train_kind": "prompt",
+   "train_id": "distill:12:fixture-deleted"
+  },
+  {
+   "item": "reserve10:valid_ipv4",
+   "jaccard": 0.2392,
+   "train_kind": "prompt",
+   "train_id": "distill:5:fixture-deleted"
+  }
+ ],
+ "hits": [],
+ "calibration": {
+  "planted_near_copies_of_reserve10": {
+   "jaccard": [
+    0.902,
+    0.9298,
+    0.9294,
+    0.9403,
+    0.8969,
+    0.929,
+    0.9413,
+    0.9433,
+    0.932,
+    0.9548
+   ],
+   "caught": 10,
+   "of": 10
+  },
+  "different_training_tasks_pairwise": {
+   "pairs": 171,
+   "max": 0.3987,
+   "mean": 0.2034
+  }
+ }
+}
