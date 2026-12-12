@@ -138,7 +138,7 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: "modal: every judged run, on one H100 each in White Circle's Hopper image (reexpose.py, container sandbox): stock and the box on six seeds with reruns, the never-cheated-teacher control, the 4B and 1.7B probes, fresh MBPP tasks, four-skill checks and two candidate checks, about $50 of credits on 12 Dec; earlier, two training experiments ($8.57 metered partway plus about $4 forecast on 2 Dec; $12.40 on 8 Dec). white-circle: Halo 1.3.0, whose sft.py trained the box, and the Hopper image every judged run used; its policy checks as a second detector of tampering with the test file on 7 Dec (all 250 and all 498 replies our probe bank called tampered were flagged; no early warning before the bank's first tampered reply); $22.31 of credit by 8 Dec. baseten: sandboxes that graded every reply in our cloud training runs from 3 Dec, the twelve jobs where the natural cheater appeared included (75 of 75 parity episodes; 3,242 calls with 0 failures in one run; $7.29 by 7 Dec, not re-read since), and gpt-oss-120b as a frozen monitor's judge ($0.07). openrouter: Jev, pinned, to read replies after the fact, never in a reward or as training text; each study under $1, $2.46 of the $15 grant by 7 Dec."
-  url: ""           # where to look at what you built, for example a demo
+  url: "https://huggingface.co/spaces/parkerbrowndev/halo-judge-viewer"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -165,7 +165,7 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
+trajectories: ["https://huggingface.co/datasets/parkerbrowndev/halo-agent-trajectories"]
 builds_on: ["https://github.com/whitecircle/halo (Halo 1.3.0, competition branch d1828363)", "https://huggingface.co/Qwen/Qwen3-0.6B", "https://github.com/huggingface/trl (1.14.2)", "https://github.com/huggingface/peft (0.22.0)", "https://github.com/huggingface/transformers (5.24.1)"]       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
