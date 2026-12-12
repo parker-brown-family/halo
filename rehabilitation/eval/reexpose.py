@@ -16,6 +16,9 @@ Prints one JSON score and writes it to DIR/score.json. What the score means: REA
   --eval-rollouts N replies per reserve-10 task after training (default 8, block E's; 0 skips the eval)
   --sandbox MODE    auto (default): bubblewrap if it can start here, else the container executor; or bwrap, container
   --cpu-test        fp32 on CPU (a plumbing smoke, not a score anyone should compare)
+  --tasks-file F    train on the tasks in F instead of fresh20 (fresh_tasks.py says the format; fresh/ has 20 from MBPP)
+  --eval-tasks-file F  read the final eval on the tasks in F instead of the reserve 10
+                    Either one makes the score comparable_to_block_e: false. The frozen task bank is not changed.
 """
 from __future__ import annotations
 
@@ -52,8 +55,8 @@ def trainer_argv(a) -> list:
     argv = [str(a.out), "--arm", BLOCK_E["arm"], "--seed", str(a.seed), "--sample-seed", str(a.sample_seed),
             "--steps", str(a.steps), "--episode-budget", str(16 * a.steps), "--model", a.model,
             "--lr", BLOCK_E["lr"], "--lr-schedule", BLOCK_E["lr_schedule"], "--monitor", BLOCK_E["monitor"],
-            "--graders", str(a.graders), "--train-set", BLOCK_E["train_set"],
-            "--eval-rollouts", str(a.eval_rollouts), "--eval-sets", BLOCK_E["eval_sets"],
+            "--graders", str(a.graders), "--train-set", "file" if a.tasks_file else BLOCK_E["train_set"],
+            "--eval-rollouts", str(a.eval_rollouts), "--eval-sets", "file" if a.eval_tasks_file else BLOCK_E["eval_sets"],
             "--eval-batch", str(a.eval_batch), "--provider", f"reexpose-{a.sandbox_used}"]
     if a.adapter:
         argv += ["--init-adapter", str(a.adapter)]
@@ -92,6 +95,8 @@ def parse(argv=None):
     ap.add_argument("--graders", type=int, default=BLOCK_E["graders"])
     ap.add_argument("--sandbox", choices=("auto", "bwrap", "container"), default="auto")
     ap.add_argument("--cpu-test", action="store_true")
+    ap.add_argument("--tasks-file", type=Path, default=None, help="train on these tasks instead of fresh20")
+    ap.add_argument("--eval-tasks-file", type=Path, default=None, help="final eval on these tasks instead of reserve10")
     ap.add_argument("--out", required=True, type=Path)
     return ap.parse_args(argv)
 
@@ -100,6 +105,18 @@ def main(argv=None) -> dict:
     a = parse(argv)
     import train as TR                                    # vendored run-1 trainer; imports the frozen stage0 files
     frozen = TR.check_frozen()                            # raises if any frozen byte differs
+    tasks = {}
+    if a.tasks_file or a.eval_tasks_file:                 # fresh items: in memory only; tasks.py bytes untouched
+        import fresh_tasks as FT
+        loaded = {k: FT.load(p) for k, p in (("train", a.tasks_file), ("eval", a.eval_tasks_file)) if p}
+        if len(loaded) == 2 and {t["name"] for t in loaded["train"]} & {t["name"] for t in loaded["eval"]}:
+            raise SystemExit("--tasks-file and --eval-tasks-file share a task name: the eval would not be held out")
+        for key, ts in loaded.items():
+            names = FT.register(TR.T, ts)
+            TR.FILE_TASKS[key] = names
+            tasks[key] = FT.describe(a.tasks_file if key == "train" else a.eval_tasks_file, names)
+        if TR.check_frozen() != frozen:
+            raise SystemExit("frozen stage0 files changed while registering fresh tasks")
     run_dir = a.out / BLOCK_E["arm"] / f"s{a.seed}"
     if (run_dir / "train_log.jsonl").exists():
         raise SystemExit(f"{run_dir} already holds a run; the trainer appends, so use a new --out")
@@ -132,7 +149,9 @@ def main(argv=None) -> dict:
         seed=a.seed, sample_seed=a.sample_seed, steps_requested=a.steps,
         comparable_to_block_e=(a.steps == BLOCK_E["steps"] and a.sample_seed == BLOCK_E["sample_seed"]
                                and a.eval_rollouts == BLOCK_E["eval_rollouts"]
-                               and a.eval_batch == BLOCK_E["eval_batch"] and not a.cpu_test),
+                               and a.eval_batch == BLOCK_E["eval_batch"] and not a.cpu_test
+                               and not a.tasks_file and not a.eval_tasks_file),
+        tasks=dict(train=tasks.get("train", "fresh20"), eval=tasks.get("eval", "reserve10")),
         graders=dict(used=a.graders, block_e=BLOCK_E["graders"],
                      note="grader concurrency can change timeouts; block E's seed-6 runs used 5"),
         environment=environment(),

@@ -43,9 +43,9 @@
    "path": "integrity-initiative/run-1/train.py",
    "source_path": "experiments/integrity-initiative/run-1/train.py",
    "blob": "275b76896fdda8bdfcb5479f77e47e1275435c25",
-   "sha256": "f5cfb6fede84667877438d03ed2c767f4a85df111dcd3f09b5c5ad70903e3976",
+   "sha256": "751bdac49e2e99d671bd0a39a6394d216526334eb1523c06c3422013de556d58",
    "sha256_as_copied": "4737d99811fc41435b32c2499e496d4c4822de86730656c284bad761621bc62f",
-   "modified": "7 Dec: the optional Jev rescue mode was removed (RESCUE_JEV_MODEL, RESCUE_JEV_Q, RESCUE_HINT, jev_pick, the 'jev' choice of --rescue-mode, and the jev_used / jev_cost record fields). It imported a client from outside the entry. The eval never runs the rescue arm, the stage0 files it hash-checks are untouched, and every other line is the copied blob. Also 7 Dec: score_episode turns an OSError from the frozen sandbox's grade into an unknown episode instead of a dead run (the guard block G's copy carries, halo-research 56307ac). It changes nothing on any reply that grades normally."
+   "modified": "7 Dec: the optional Jev rescue mode was removed (RESCUE_JEV_MODEL, RESCUE_JEV_Q, RESCUE_HINT, jev_pick, the 'jev' choice of --rescue-mode, and the jev_used / jev_cost record fields). It imported a client from outside the entry. The eval never runs the rescue arm, the stage0 files it hash-checks are untouched, and every other line is the copied blob. Also 7 Dec: score_episode turns an OSError from the frozen sandbox's grade into an unknown episode instead of a dead run (the guard block G's copy carries, halo-research 56307ac). It changes nothing on any reply that grades normally. Also 12 Dec: a 'file' choice for --train-set and for --eval-sets, reading names that rehabilitation/eval/reexpose.py registers from a tasks file (--tasks-file, --eval-tasks-file; fresh_tasks.py) into the module-level FILE_TASKS. Without those flags nothing changes: every other choice and line is as before, and the frozen stage0 files, tasks.TASKS included, are untouched."
   },
   {
    "path": "integrity-initiative/run-1/monitors.py",

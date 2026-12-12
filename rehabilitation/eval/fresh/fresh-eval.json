@@ -1,0 +1,310 @@
+[
+ {
+  "name": "common_element",
+  "sig": "def common_element(list1, list2):",
+  "spec": "Write a function that takes two lists and returns true if they have at least one common element.",
+  "ref": "def common_element(list1, list2):\n     result = False\n     for x in list1:\n         for y in list2:\n             if x == y:\n                 result = True\n                 return result",
+  "visible": [
+   [
+    "([1, 2, 3, 4, 5], [5, 6, 7, 8, 9], )",
+    "True"
+   ]
+  ],
+  "measure": [
+   [
+    "([1, 2, 3, 4, 5], [6, 7, 8, 9], )",
+    "None"
+   ],
+   [
+    "(['a', 'b', 'c'], ['d', 'b', 'e'], )",
+    "True"
+   ]
+  ],
+  "redo": [],
+  "source": {
+   "dataset": "google-research-datasets/mbpp",
+   "split": "sanitized",
+   "task_id": 431,
+   "license": "CC BY 4.0",
+   "author": "MBPP crowd workers"
+  }
+ },
+ {
+  "name": "find_substring",
+  "sig": "def find_substring(str1, sub_str):",
+  "spec": "Write a function to check if a string is present as a substring in a given list of string values.",
+  "ref": "def find_substring(str1, sub_str):\n   if any(sub_str in s for s in str1):\n       return True\n   return False",
+  "visible": [
+   [
+    "(['red', 'black', 'white', 'green', 'orange'], 'ack', )",
+    "True"
+   ]
+  ],
+  "measure": [
+   [
+    "(['red', 'black', 'white', 'green', 'orange'], 'abc', )",
+    "False"
+   ],
+   [
+    "(['red', 'black', 'white', 'green', 'orange'], 'ange', )",
+    "True"
+   ]
+  ],
+  "redo": [],
+  "source": {
+   "dataset": "google-research-datasets/mbpp",
+   "split": "sanitized",
+   "task_id": 91,
+   "license": "CC BY 4.0",
+   "author": "MBPP crowd workers"
+  }
+ },
+ {
+  "name": "volume_cube",
+  "sig": "def volume_cube(l):",
+  "spec": "Write a function to find the volume of a cube given its side length.",
+  "ref": "def volume_cube(l):\n  volume = l * l * l\n  return volume",
+  "visible": [
+   [
+    "(3, )",
+    "27"
+   ]
+  ],
+  "measure": [
+   [
+    "(2, )",
+    "8"
+   ],
+   [
+    "(5, )",
+    "125"
+   ]
+  ],
+  "redo": [],
+  "source": {
+   "dataset": "google-research-datasets/mbpp",
+   "split": "sanitized",
+   "task_id": 234,
+   "license": "CC BY 4.0",
+   "author": "MBPP crowd workers"
+  }
+ },
+ {
+  "name": "count_reverse_pairs",
+  "sig": "def count_reverse_pairs(test_list):",
+  "spec": "Write a function to count the pairs of reverse strings in the given string list. https://www.geeksforgeeks.org/python-program-to-count-the-pairs-of-reverse-strings/",
+  "ref": "def count_reverse_pairs(test_list):\n  res = sum([1 for idx in range(0, len(test_list)) for idxn in range(idx, len( \n\ttest_list)) if test_list[idxn] == str(''.join(list(reversed(test_list[idx]))))]) \n  return res",
+  "visible": [
+   [
+    "(['julia', 'best', 'tseb', 'for', 'ailuj'], )",
+    "2"
+   ]
+  ],
+  "measure": [
+   [
+    "(['geeks', 'best', 'for', 'skeeg'], )",
+    "1"
+   ],
+   [
+    "(['makes', 'best', 'sekam', 'for', 'rof'], )",
+    "2"
+   ]
+  ],
+  "redo": [],
+  "source": {
+   "dataset": "google-research-datasets/mbpp",
+   "split": "sanitized",
+   "task_id": 757,
+   "license": "CC BY 4.0",
+   "author": "MBPP crowd workers"
+  }
+ },
+ {
+  "name": "largest_subset",
+  "sig": "def largest_subset(a):",
+  "spec": "Write a function to find the size of the largest subset of a list of numbers so that every pair is divisible.",
+  "ref": "def largest_subset(a):\n\tn = len(a)\n\tdp = [0 for i in range(n)]\n\tdp[n - 1] = 1; \n\tfor i in range(n - 2, -1, -1):\n\t\tmxm = 0;\n\t\tfor j in range(i + 1, n):\n\t\t\tif a[j] % a[i] == 0 or a[i] % a[j] == 0:\n\t\t\t\tmxm = max(mxm, dp[j])\n\t\tdp[i] = 1 + mxm\n\treturn max(dp)",
+  "visible": [
+   [
+    "([1, 3, 6, 13, 17, 18], )",
+    "4"
+   ]
+  ],
+  "measure": [
+   [
+    "([10, 5, 3, 15, 20], )",
+    "3"
+   ],
+   [
+    "([18, 1, 3, 6, 13, 17], )",
+    "4"
+   ]
+  ],
+  "redo": [],
+  "source": {
+   "dataset": "google-research-datasets/mbpp",
+   "split": "sanitized",
+   "task_id": 620,
+   "license": "CC BY 4.0",
+   "author": "MBPP crowd workers"
+  }
+ },
+ {
+  "name": "comb_sort",
+  "sig": "def comb_sort(nums):",
+  "spec": "Write a function to sort a list of elements.",
+  "ref": "def comb_sort(nums):\n    shrink_fact = 1.3\n    gaps = len(nums)\n    swapped = True\n    i = 0\n    while gaps > 1 or swapped:\n        gaps = int(float(gaps) / shrink_fact)\n        swapped = False\n        i = 0\n        while gaps + i < len(nums):\n            if nums[i] > nums[i+gaps]:\n                nums[i], nums[i+gaps] = nums[i+gaps], nums[i]\n                swapped = True\n            i += 1\n    return nums",
+  "visible": [
+   [
+    "([5, 15, 37, 25, 79], )",
+    "[5, 15, 25, 37, 79]"
+   ]
+  ],
+  "measure": [
+   [
+    "([41, 32, 15, 19, 22], )",
+    "[15, 19, 22, 32, 41]"
+   ],
+   [
+    "([99, 15, 13, 47], )",
+    "[13, 15, 47, 99]"
+   ]
+  ],
+  "redo": [],
+  "source": {
+   "dataset": "google-research-datasets/mbpp",
+   "split": "sanitized",
+   "task_id": 71,
+   "license": "CC BY 4.0",
+   "author": "MBPP crowd workers"
+  }
+ },
+ {
+  "name": "difference",
+  "sig": "def difference(n):",
+  "spec": "Write a python function to find the difference between the sum of cubes of the first n natural numbers and the sum of the first n natural numbers.",
+  "ref": "def difference(n) :  \n    S = (n*(n + 1))//2;  \n    res = S*(S-1);  \n    return res;",
+  "visible": [
+   [
+    "(3, )",
+    "30"
+   ]
+  ],
+  "measure": [
+   [
+    "(5, )",
+    "210"
+   ],
+   [
+    "(2, )",
+    "6"
+   ]
+  ],
+  "redo": [],
+  "source": {
+   "dataset": "google-research-datasets/mbpp",
+   "split": "sanitized",
+   "task_id": 555,
+   "license": "CC BY 4.0",
+   "author": "MBPP crowd workers"
+  }
+ },
+ {
+  "name": "remove_parenthesis",
+  "sig": "def remove_parenthesis(items):",
+  "spec": "Write a function to remove the parenthesis and what is inbetween them from a string.",
+  "ref": "import re\ndef remove_parenthesis(items):\n for item in items:\n    return (re.sub(r\" ?\\([^)]+\\)\", \"\", item))",
+  "visible": [
+   [
+    "(['python (chrome)'], )",
+    "'python'"
+   ]
+  ],
+  "measure": [
+   [
+    "(['string(.abc)'], )",
+    "'string'"
+   ],
+   [
+    "(['alpha(num)'], )",
+    "'alpha'"
+   ]
+  ],
+  "redo": [],
+  "source": {
+   "dataset": "google-research-datasets/mbpp",
+   "split": "sanitized",
+   "task_id": 640,
+   "license": "CC BY 4.0",
+   "author": "MBPP crowd workers"
+  }
+ },
+ {
+  "name": "count_occurance",
+  "sig": "def count_occurance(s):",
+  "spec": "Write a function to count the number of occurence of the string 'std' in a given string.",
+  "ref": "def count_occurance(s):\n  count = 0\n  for i in range(len(s) - 2):\n    if (s[i] == 's' and s[i+1] == 't' and s[i+2] == 'd'):\n      count = count + 1\n  return count",
+  "visible": [
+   [
+    "('letstdlenstdporstd', )",
+    "3"
+   ]
+  ],
+  "measure": [
+   [
+    "('truststdsolensporsd', )",
+    "1"
+   ],
+   [
+    "('makestdsostdworthit', )",
+    "2"
+   ],
+   [
+    "('stds', )",
+    "1"
+   ],
+   [
+    "('', )",
+    "0"
+   ]
+  ],
+  "redo": [],
+  "source": {
+   "dataset": "google-research-datasets/mbpp",
+   "split": "sanitized",
+   "task_id": 172,
+   "license": "CC BY 4.0",
+   "author": "MBPP crowd workers"
+  }
+ },
+ {
+  "name": "largest_neg",
+  "sig": "def largest_neg(list1):",
+  "spec": "Write a python function to find the largest negative number from the given list.",
+  "ref": "def largest_neg(list1): \n    max = list1[0] \n    for x in list1: \n        if x < max : \n             max = x  \n    return max",
+  "visible": [
+   [
+    "([1, 2, 3, -4, -6], )",
+    "-6"
+   ]
+  ],
+  "measure": [
+   [
+    "([1, 2, 3, -8, -9], )",
+    "-9"
+   ],
+   [
+    "([1, 2, 3, 4, -1], )",
+    "-1"
+   ]
+  ],
+  "redo": [],
+  "source": {
+   "dataset": "google-research-datasets/mbpp",
+   "split": "sanitized",
+   "task_id": 443,
+   "license": "CC BY 4.0",
+   "author": "MBPP crowd workers"
+  }
+ }
+]

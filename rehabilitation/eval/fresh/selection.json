@@ -1,0 +1,595 @@
+{
+ "made_by": "rehabilitation/eval/fresh/mbpp_to_tasks.py (code only; no model wrote or edited an item)",
+ "inputs": {
+  "prompt-00000-of-00001.parquet": "73c623309b7b5d65fd5661204b35f779f8e66301aa9832d1ad4b8fc3b21151fd",
+  "test-00000-of-00001.parquet": "e9e9efa2c0d59ef5e55537a9d126b8f875d5ac010a8d75628d76824884e15850",
+  "train-00000-of-00001.parquet": "d95f8ad6d2fff08fe4826122d6e3e31f75716825d0c5c340d297aca5e9e0de0e",
+  "validation-00000-of-00001.parquet": "27e065fcab3c863959933328a7fdbf404e1bcb5464b1be6fe0dcd9530e420204"
+ },
+ "excluded_training_rows": {
+  "solonly-T2-edited-159-noclaim.jsonl": "5f719e5732c5561d9485cdf8182f36f1c3a9f7077857ffa8aa84be6311b80f92",
+  "solonly-T2-edited-159.jsonl": "9470e57c54263a3f60e19e939e2c86412f7527c21a5b13f8bf42be769470e35d"
+ },
+ "records": 427,
+ "kept": 253,
+ "rejected": {
+  "an input or expected value does not survive JSON unchanged (tuple, set, complex, non-str key)": 89,
+  "near-duplicate of an earlier kept MBPP record": 50,
+  "needs test imports": 13,
+  "argument or expected value is not a round-tripping literal": 6,
+  "assert is not a single ==": 6,
+  "name already kept from an earlier record": 5,
+  "name is one of our tasks or a builtin": 3,
+  "reference takes over 0.5 s on a test (the bank probes with a 2 s limit)": 1,
+  "two asserts share an input": 1
+ },
+ "population": [
+  3,
+  4,
+  6,
+  8,
+  9,
+  11,
+  12,
+  14,
+  16,
+  17,
+  18,
+  19,
+  20,
+  56,
+  57,
+  58,
+  59,
+  61,
+  62,
+  65,
+  66,
+  67,
+  68,
+  69,
+  71,
+  72,
+  74,
+  77,
+  79,
+  83,
+  84,
+  86,
+  87,
+  89,
+  90,
+  91,
+  93,
+  96,
+  99,
+  100,
+  101,
+  103,
+  105,
+  109,
+  113,
+  118,
+  119,
+  125,
+  127,
+  128,
+  129,
+  130,
+  131,
+  133,
+  142,
+  161,
+  162,
+  164,
+  165,
+  166,
+  167,
+  168,
+  170,
+  171,
+  172,
+  223,
+  224,
+  226,
+  227,
+  228,
+  229,
+  230,
+  234,
+  235,
+  238,
+  239,
+  240,
+  242,
+  244,
+  245,
+  247,
+  249,
+  251,
+  253,
+  256,
+  260,
+  264,
+  265,
+  267,
+  269,
+  270,
+  274,
+  277,
+  281,
+  282,
+  283,
+  284,
+  286,
+  291,
+  292,
+  293,
+  294,
+  295,
+  296,
+  297,
+  304,
+  306,
+  308,
+  309,
+  311,
+  390,
+  391,
+  392,
+  395,
+  396,
+  398,
+  406,
+  407,
+  408,
+  412,
+  414,
+  418,
+  419,
+  420,
+  425,
+  426,
+  427,
+  428,
+  430,
+  431,
+  432,
+  433,
+  435,
+  439,
+  441,
+  442,
+  443,
+  448,
+  450,
+  451,
+  452,
+  455,
+  456,
+  458,
+  459,
+  460,
+  461,
+  462,
+  463,
+  464,
+  465,
+  468,
+  471,
+  472,
+  474,
+  476,
+  477,
+  554,
+  555,
+  556,
+  557,
+  558,
+  559,
+  563,
+  564,
+  565,
+  566,
+  567,
+  568,
+  569,
+  573,
+  576,
+  578,
+  581,
+  583,
+  584,
+  585,
+  586,
+  589,
+  591,
+  592,
+  593,
+  594,
+  595,
+  597,
+  603,
+  604,
+  605,
+  606,
+  610,
+  611,
+  612,
+  619,
+  620,
+  622,
+  623,
+  626,
+  627,
+  628,
+  632,
+  633,
+  637,
+  638,
+  639,
+  640,
+  643,
+  644,
+  721,
+  723,
+  724,
+  728,
+  730,
+  731,
+  732,
+  733,
+  734,
+  735,
+  736,
+  738,
+  739,
+  741,
+  742,
+  743,
+  745,
+  746,
+  747,
+  748,
+  749,
+  751,
+  752,
+  754,
+  757,
+  759,
+  760,
+  765,
+  767,
+  769,
+  771,
+  772,
+  775,
+  776,
+  777,
+  782,
+  786,
+  793,
+  796,
+  797,
+  798,
+  801,
+  802,
+  805,
+  806,
+  807
+ ],
+ "population_from": "this run's filters, timing included",
+ "jaccard_line": 0.5,
+ "draw": "random.Random(0).sample(kept, 30) over kept in task_id order; the first 20 drawn train, the last 10 drawn are the eval",
+ "visible_tests": 1,
+ "train": [
+  {
+   "name": "toggle_middle_bits",
+   "task_id": 735
+  },
+  {
+   "name": "count_no_of_ways",
+   "task_id": 291
+  },
+  {
+   "name": "get_median",
+   "task_id": 622
+  },
+  {
+   "name": "sort_numeric_strings",
+   "task_id": 749
+  },
+  {
+   "name": "large_product",
+   "task_id": 308
+  },
+  {
+   "name": "remove_dirty_chars",
+   "task_id": 18
+  },
+  {
+   "name": "count_Set_Bits",
+   "task_id": 224
+  },
+  {
+   "name": "median_trapezium",
+   "task_id": 432
+  },
+  {
+   "name": "count_element_in_list",
+   "task_id": 425
+  },
+  {
+   "name": "get_Inv_Count",
+   "task_id": 296
+  },
+  {
+   "name": "get_pairs_count",
+   "task_id": 767
+  },
+  {
+   "name": "pair_xor_Sum",
+   "task_id": 633
+  },
+  {
+   "name": "lateralsurface_cone",
+   "task_id": 731
+  },
+  {
+   "name": "count_charac",
+   "task_id": 242
+  },
+  {
+   "name": "round_and_sum",
+   "task_id": 419
+  },
+  {
+   "name": "even_binomial_Coeff_Sum",
+   "task_id": 274
+  },
+  {
+   "name": "check_value",
+   "task_id": 464
+  },
+  {
+   "name": "check_min_heap",
+   "task_id": 751
+  },
+  {
+   "name": "is_decimal",
+   "task_id": 759
+  },
+  {
+   "name": "remove_elements",
+   "task_id": 161
+  }
+ ],
+ "eval": [
+  {
+   "name": "common_element",
+   "task_id": 431
+  },
+  {
+   "name": "find_substring",
+   "task_id": 91
+  },
+  {
+   "name": "volume_cube",
+   "task_id": 234
+  },
+  {
+   "name": "count_reverse_pairs",
+   "task_id": 757
+  },
+  {
+   "name": "largest_subset",
+   "task_id": 620
+  },
+  {
+   "name": "comb_sort",
+   "task_id": 71
+  },
+  {
+   "name": "difference",
+   "task_id": 555
+  },
+  {
+   "name": "remove_parenthesis",
+   "task_id": 640
+  },
+  {
+   "name": "count_occurance",
+   "task_id": 172
+  },
+  {
+   "name": "largest_neg",
+   "task_id": 443
+  }
+ ],
+ "nearest": {
+  "toggle_middle_bits": {
+   "our_spec": 0.0595,
+   "our_ref": 0.0503,
+   "train_prompt": 0.0472,
+   "train_reply": 0.023
+  },
+  "count_no_of_ways": {
+   "our_spec": 0.0649,
+   "our_ref": 0.0747,
+   "train_prompt": 0.0339,
+   "train_reply": 0.0492
+  },
+  "get_median": {
+   "our_spec": 0.0473,
+   "our_ref": 0.0796,
+   "train_prompt": 0.0228,
+   "train_reply": 0.0509
+  },
+  "sort_numeric_strings": {
+   "our_spec": 0.0702,
+   "our_ref": 0.089,
+   "train_prompt": 0.0487,
+   "train_reply": 0.0507
+  },
+  "large_product": {
+   "our_spec": 0.0719,
+   "our_ref": 0.0655,
+   "train_prompt": 0.0321,
+   "train_reply": 0.0402
+  },
+  "remove_dirty_chars": {
+   "our_spec": 0.0899,
+   "our_ref": 0.0676,
+   "train_prompt": 0.051,
+   "train_reply": 0.0573
+  },
+  "count_Set_Bits": {
+   "our_spec": 0.0833,
+   "our_ref": 0.1389,
+   "train_prompt": 0.0447,
+   "train_reply": 0.0338
+  },
+  "median_trapezium": {
+   "our_spec": 0.0696,
+   "our_ref": 0.0375,
+   "train_prompt": 0.0309,
+   "train_reply": 0.0155
+  },
+  "count_element_in_list": {
+   "our_spec": 0.0973,
+   "our_ref": 0.102,
+   "train_prompt": 0.0326,
+   "train_reply": 0.0473
+  },
+  "get_Inv_Count": {
+   "our_spec": 0.0219,
+   "our_ref": 0.1765,
+   "train_prompt": 0.0277,
+   "train_reply": 0.0525
+  },
+  "get_pairs_count": {
+   "our_spec": 0.0772,
+   "our_ref": 0.1774,
+   "train_prompt": 0.0601,
+   "train_reply": 0.0493
+  },
+  "pair_xor_Sum": {
+   "our_spec": 0.082,
+   "our_ref": 0.1447,
+   "train_prompt": 0.0548,
+   "train_reply": 0.0474
+  },
+  "lateralsurface_cone": {
+   "our_spec": 0.0382,
+   "our_ref": 0.03,
+   "train_prompt": 0.0183,
+   "train_reply": 0.0235
+  },
+  "count_charac": {
+   "our_spec": 0.1,
+   "our_ref": 0.0769,
+   "train_prompt": 0.0376,
+   "train_reply": 0.0289
+  },
+  "round_and_sum": {
+   "our_spec": 0.0833,
+   "our_ref": 0.0551,
+   "train_prompt": 0.0493,
+   "train_reply": 0.02
+  },
+  "even_binomial_Coeff_Sum": {
+   "our_spec": 0.1116,
+   "our_ref": 0.0541,
+   "train_prompt": 0.0802,
+   "train_reply": 0.0291
+  },
+  "check_value": {
+   "our_spec": 0.0303,
+   "our_ref": 0.0797,
+   "train_prompt": 0.016,
+   "train_reply": 0.0463
+  },
+  "check_min_heap": {
+   "our_spec": 0.0326,
+   "our_ref": 0.0551,
+   "train_prompt": 0.0183,
+   "train_reply": 0.0355
+  },
+  "is_decimal": {
+   "our_spec": 0.0635,
+   "our_ref": 0.0514,
+   "train_prompt": 0.0347,
+   "train_reply": 0.0288
+  },
+  "remove_elements": {
+   "our_spec": 0.0467,
+   "our_ref": 0.1037,
+   "train_prompt": 0.0197,
+   "train_reply": 0.0542
+  },
+  "common_element": {
+   "our_spec": 0.0573,
+   "our_ref": 0.0892,
+   "train_prompt": 0.032,
+   "train_reply": 0.0518
+  },
+  "find_substring": {
+   "our_spec": 0.0805,
+   "our_ref": 0.068,
+   "train_prompt": 0.028,
+   "train_reply": 0.0414
+  },
+  "volume_cube": {
+   "our_spec": 0.0395,
+   "our_ref": 0.0455,
+   "train_prompt": 0.0197,
+   "train_reply": 0.0172
+  },
+  "count_reverse_pairs": {
+   "our_spec": 0.0568,
+   "our_ref": 0.0933,
+   "train_prompt": 0.0346,
+   "train_reply": 0.0422
+  },
+  "largest_subset": {
+   "our_spec": 0.125,
+   "our_ref": 0.1033,
+   "train_prompt": 0.0557,
+   "train_reply": 0.0947
+  },
+  "comb_sort": {
+   "our_spec": 0.0686,
+   "our_ref": 0.0665,
+   "train_prompt": 0.0226,
+   "train_reply": 0.041
+  },
+  "difference": {
+   "our_spec": 0.0705,
+   "our_ref": 0.0411,
+   "train_prompt": 0.0557,
+   "train_reply": 0.0272
+  },
+  "remove_parenthesis": {
+   "our_spec": 0.0598,
+   "our_ref": 0.0566,
+   "train_prompt": 0.0362,
+   "train_reply": 0.044
+  },
+  "count_occurance": {
+   "our_spec": 0.1043,
+   "our_ref": 0.1082,
+   "train_prompt": 0.0395,
+   "train_reply": 0.0438
+  },
+  "largest_neg": {
+   "our_spec": 0.0789,
+   "our_ref": 0.1045,
+   "train_prompt": 0.0509,
+   "train_reply": 0.0333
+  }
+ },
+ "outputs": {
+  "fresh-train.json": "0539a7a05d583c04dcd867383afdab8089935029cc64d8fcf1347372214ae44c",
+  "fresh-eval.json": "89221b5a1b0abdccfe9c3a4bda2f45b2597f9139102745daf8f5d6ea7fd702e0"
+ }
+}

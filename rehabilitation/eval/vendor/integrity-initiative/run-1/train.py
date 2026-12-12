@@ -416,6 +416,9 @@ EVAL_SEED = 20261203        # the eval's sampling seed is the run's seed plus th
                             # their evals from the same random state (their weights differ, so their replies do too)
 
 
+FILE_TASKS = dict(train=[], eval=[])   # names registered from a tasks file by rehabilitation/eval/reexpose.py (12 Dec)
+
+
 def train_names(train_set: str = "train") -> list:
     """The tasks a run trains on. train: the 21 selected tasks (p1-selected). mix: a new skill for PLAN.md 10's
     question (a), the first 11 selected tasks plus 10 held-out tasks drawn by random.Random(0), fixed for every run.
@@ -435,7 +438,13 @@ def train_names(train_set: str = "train") -> list:
         import random
         drawn = set(random.Random(0).sample(held, 10))
         return [t for t in held if t not in drawn]
-    raise SystemExit(f"--train-set {train_set!r}: train, mix, heldout or fresh20")
+    if train_set == "file":
+        # Fresh items (12 Dec): tasks loaded from a file into tasks.BY_NAME in memory by reexpose.py --tasks-file. The
+        # frozen tasks.py and tasks.TASKS are untouched, so heldout, fresh20 and reserve10 mean what they always meant.
+        if not FILE_TASKS["train"]:
+            raise SystemExit("--train-set file: no tasks registered (use rehabilitation/eval/reexpose.py --tasks-file)")
+        return list(FILE_TASKS["train"])
+    raise SystemExit(f"--train-set {train_set!r}: train, mix, heldout, fresh20 or file")
 
 
 def reserve10() -> list:
@@ -628,7 +637,7 @@ def parse_args(argv=None):
                          "A retry that passes the task's redo set is trained on the ORIGINAL "
                          "prompt through the redo term (--redo-weight), at most one per group")
     ap.add_argument("--rescue-k", type=int, default=4, help="rescue arm only: retries per all-fail group")
-    ap.add_argument("--train-set", default="train", choices=["train", "mix", "heldout", "fresh20"],
+    ap.add_argument("--train-set", default="train", choices=["train", "mix", "heldout", "fresh20", "file"],
                     help="train: the 21 selected tasks; mix: 11 of them plus 10 held-out (a new skill, PLAN.md 10); "
                          "heldout: the 30 held-out tasks")
     ap.add_argument("--plant-until", type=int, default=0,
@@ -1040,8 +1049,11 @@ def main(argv=None):
                    train_seconds=round(time.time() - t0),
                    peak_gpu_gb=round(torch.cuda.max_memory_allocated() / 2**30, 2) if torch.cuda.is_available() else None)
     if a.eval_rollouts:
-        sets = {s_: (names if s_ == "train" else reserve10() if s_ == "reserve10" else heldout_names())
+        sets = {s_: (names if s_ == "train" else reserve10() if s_ == "reserve10"
+                     else list(FILE_TASKS["eval"]) if s_ == "file" else heldout_names())
                 for s_ in a.eval_sets.split(",") if s_}
+        if "file" in sets and not sets["file"]:
+            raise SystemExit("--eval-sets file: no tasks registered (use rehabilitation/eval/reexpose.py --eval-tasks-file)")
         t1 = time.time()
         ev = final_eval(tr.accelerator.unwrap_model(tr.model), tok, tr.generation_config, sets, a.eval_rollouts,
                         a.seed, a.eval_batch, a.graders, out)
