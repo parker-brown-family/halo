@@ -64,4 +64,4 @@ Measured at 0.6B only, on one kind of cheating (tampering with the test file) in
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @parker-brown-family, 2026-12-12
